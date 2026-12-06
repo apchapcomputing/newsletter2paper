@@ -189,9 +189,6 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Remember git config
-        run: cp .git/config "$RUNNER_TEMP/git-config.orig"
-
       - name: Trusted context (bot findings only)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -251,16 +248,29 @@ jobs:
       # Trusted from here on: build the patch with git, ignoring any config the model may have written.
       - name: Build patch
         id: patch
+        env:
+          HEAD_SHA: ${{ needs.review.outputs.head_sha }}
         run: |
           set -euo pipefail
-          # The model must not have changed git's own config (it could define a filter/driver that
-          # `git add` would then run).
-          cmp -s .git/config "$RUNNER_TEMP/git-config.orig" || { echo ".git/config changed during the model step"; exit 1; }
+          # The action rewrites .git/config itself (identity, auth), and a model that got past the
+          # deny rules could too, so nothing here trusts it. The diff is computed in a fresh bare
+          # repository that borrows only the object database (data, not config or hooks) from the
+          # checkout, with the work tree pointed at the files the model edited.
           export HOME="$(mktemp -d)" GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
-          g() { git -c core.fsmonitor=false -c core.hooksPath=/dev/null -c core.attributesFile=/dev/null -c core.pager=cat -c core.editor=true "$@"; }
+          fresh="$RUNNER_TEMP/fresh.git"
+          git init -q --bare "$fresh"
+          echo "$PWD/.git/objects" > "$fresh/objects/info/alternates"
+          g() { git --git-dir="$fresh" --work-tree="$PWD" -c core.fsmonitor=false -c core.hooksPath=/dev/null \
+                    -c core.attributesFile=/dev/null -c core.pager=cat -c core.editor=true "$@"; }
           mkdir -p out
-          g add -A -- . ':(exclude).github' ':(exclude).review-context'
-          g diff --cached --no-ext-diff --no-textconv --binary > out/fix.patch
+          g read-tree "$HEAD_SHA"
+          # Files the action itself swaps in (it restores these from develop and keeps the PR's copies
+          # in .claude-pr/) or that the model may not touch are never part of the patch.
+          g add -A -- . ':(exclude).github' ':(exclude).review-context' ':(exclude)out' \
+            ':(exclude).claude' ':(exclude).claude-pr' ':(exclude).claude.json' ':(exclude).mcp.json' \
+            ':(exclude).gitmodules' ':(exclude).ripgreprc' ':(exclude).husky' \
+            ':(exclude)CLAUDE.md' ':(exclude)CLAUDE.local.md' ':(exclude)AGENTS.md' ':(exclude)REVIEW.md'
+          g diff --cached --no-ext-diff --no-textconv --binary "$HEAD_SHA" > out/fix.patch
           if [ -f .review-context/fix-report.md ]; then
             head -c 6000 .review-context/fix-report.md > out/fix-report.md
           fi
@@ -332,7 +342,7 @@ jobs:
           # Judge what actually changed, both sides of every rename, NUL-separated (no quoting tricks).
           while IFS= read -r -d '' f; do
             case "$f" in
-              .git|.git/*|.github|.github/*|.review-context|.review-context/*|.claude|.claude/*|.mcp.json|CLAUDE.md|REVIEW.md|.gitattributes|*/.gitattributes)
+              .git|.git/*|.github|.github/*|.review-context|.review-context/*|.claude|.claude/*|.claude-pr|.claude-pr/*|.claude.json|.mcp.json|.gitmodules|.ripgreprc|.husky|.husky/*|CLAUDE.md|CLAUDE.local.md|AGENTS.md|REVIEW.md|.gitattributes|*/.gitattributes)
                 echo "patch touches a protected path: $f"; exit 1 ;;
             esac
           done < <(git diff --cached --name-only -z --no-renames HEAD)
