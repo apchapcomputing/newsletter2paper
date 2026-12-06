@@ -9,7 +9,6 @@ import ExpandLessIcon from '@mui/icons-material/ExpandLess'
 import { useSelectedPublications } from '../../contexts/useSelectedPublications'
 import AddUrlModal from './AddUrlModal'
 import ArticlePreviewList, { ArticleList } from './ArticlePreviewList'
-import PullQuote from './PullQuote'
 import logger from '../../utils/logger'
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -186,9 +185,7 @@ const AddPublications = forwardRef(({ onOpenSearch, onSaveIssue, isPopulatingPub
                         <CircularProgress size={18} sx={{ color: 'var(--primary-deep)' }} />
                         Loading saved publications…
                     </p>
-                ) : (
-                    <PullQuote quote="A paper with no writers is just paper." cite="Add a newsletter to start the presses" />
-                )}
+                ) : null}
             </div>
 
             {/* Add URL Modal */}
