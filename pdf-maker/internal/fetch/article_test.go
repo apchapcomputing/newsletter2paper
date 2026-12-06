@@ -2,6 +2,7 @@ package fetch
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -273,5 +274,37 @@ func TestFetchArticlesConcurrent_NoURLs(t *testing.T) {
 	arts, errs := FetchArticlesConcurrent(context.Background(), nil, 4)
 	if arts != nil || errs != nil {
 		t.Errorf("got %v %v", arts, errs)
+	}
+}
+
+const paywalledPage = `<!doctype html><html><body>
+<h1 class="post-title published">Paid Post</h1>
+<div class="available-content"><div class="body markup"><p>Only the free preview.</p></div></div>
+<div class="paywall" data-testid="paywall" data-component-name="Paywall"><h2>Keep reading with a 7-day free trial</h2></div>
+</body></html>`
+
+func TestFetchArticle_PaywalledPageReturnsErrPaywalled(t *testing.T) {
+	srv := serve(t, 200, paywalledPage)
+
+	a, _, err := FetchArticle(context.Background(), srv.URL+"/p/paid-post")
+
+	if !errors.Is(err, ErrPaywalled) {
+		t.Fatalf("err = %v, want ErrPaywalled", err)
+	}
+	if a != nil {
+		t.Errorf("a paywalled article must not be returned, got %+v", a)
+	}
+}
+
+func TestFetchArticle_FreePageMentioningPaywallIsKept(t *testing.T) {
+	srv := serve(t, 200, `<html><body><h1 class="post-title published">Free</h1>
+<div class="available-content"><p>We are lifting the paywall on old posts.</p></div></body></html>`)
+
+	a, _, err := FetchArticle(context.Background(), srv.URL+"/p/free")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(a.Content, "lifting the paywall") {
+		t.Errorf("content = %q", a.Content)
 	}
 }

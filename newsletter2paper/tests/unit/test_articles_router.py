@@ -42,6 +42,15 @@ class TestFetchArticles:
         assert (kwargs["days_back"], kwargs["max_articles_per_publication"]) == (7, 5)
         assert resp.json()["message"] == "Fetched 4 articles from 2 publications"
 
+    def test_message_mentions_skipped_subscriber_only_posts(self):
+        rss = FakeRss({**RESULT, "total_skipped": 3, "skipped_by_publication": {"p1": []}})
+
+        resp = make_client(rss).post(f"/articles/fetch/{uuid4()}")
+
+        body = resp.json()
+        assert body["message"] == "Fetched 4 articles from 2 publications (3 subscriber-only posts skipped)"
+        assert body["data"]["total_skipped"] == 3 and "skipped_by_publication" in body["data"]
+
     def test_body_and_query_params_are_forwarded(self):
         rss = FakeRss(RESULT)
 

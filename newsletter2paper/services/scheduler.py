@@ -323,6 +323,8 @@ class SchedulerService:
         articles_data = await rss.fetch_recent_articles_for_issue(
             issue_id, max_articles_per_publication=MAX_ARTICLES_PER_PUBLICATION, start_date=since, end_date=until
         )
+        if articles_data and articles_data.get('total_skipped'):
+            logger.info(f"Issue {issue_id}: skipped {articles_data['total_skipped']} paywalled articles")
         if not articles_data or articles_data.get('total_articles', 0) == 0:
             return None
         capped = sum(1 for articles in articles_data.get('articles_by_publication', {}).values()

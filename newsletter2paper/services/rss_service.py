@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from typing import List, Optional
 import requests
 from bs4 import BeautifulSoup
@@ -9,6 +10,7 @@ import xml.etree.ElementTree as ET
 from models import Article, Publication
 
 from services.database_service import DatabaseService
+from services.paywall import detect_paywall
 
 DEFAULT_HEADERS = {
     'User-Agent': (
@@ -17,6 +19,13 @@ DEFAULT_HEADERS = {
         'Chrome/115.0.0.0 Safari/537.36'
     )
 }
+
+@dataclass
+class FeedItem:
+    """A parsed feed entry plus what the feed body says about whether it is complete."""
+    article: Article
+    paywall_reason: Optional[str] = None
+
 
 class RSSService:
     # Class-level RSS feed cache: {feed_url: {'xml': content, 'fetched_at': datetime}}
@@ -446,12 +455,23 @@ class RSSService:
         Raises:
             requests.RequestException: If there's an error fetching the feed
         """
+        items = await self.get_feed_items(feed_url)
+        return [i.article for i in items[skip:skip + limit]], len(items)
+
+    async def get_feed_items(self, feed_url: str) -> List[FeedItem]:
+        """
+        Fetch and parse every entry of a feed, noting which ones the feed itself shows
+        to be truncated previews of paid posts (see services/paywall.py).
+
+        Raises:
+            requests.RequestException: If there's an error fetching the feed
+        """
         import xml.etree.ElementTree as ET
         from datetime import datetime
         import email.utils
         from uuid import uuid4
         
-        articles = []
+        feed_items: List[FeedItem] = []
         
         try:
             # Fetch the RSS feed using the new method
@@ -507,6 +527,17 @@ class RSSService:
                             subtitle = subtitle[:255]
                             break
                 
+                # The full body, if the feed carries one, is what reveals a truncated paid post
+                body_html = None
+                for source in ('.//{http://purl.org/rss/1.0/modules/content/}encoded',
+                               './/{http://www.w3.org/2005/Atom}content'):
+                    body_elem = item.find(source)
+                    if body_elem is not None:
+                        body_text = ''.join(body_elem.itertext())
+                        if body_text.strip():
+                            body_html = body_text
+                            break
+
                 # Get author (handle CDATA sections and multiple author formats)
                 author = "Unknown Author"
                 author_sources = [
@@ -584,21 +615,16 @@ class RSSService:
                     storage_url=None  # This would be set when content is stored
                 )
                 
-                articles.append(article)
+                feed_items.append(FeedItem(article, detect_paywall(body_html, content_url)))
             
             # Look up publication by feed URL
             publication = await self.db.get_publication_by_url(feed_url)
             if publication:
                 # Update all articles with the publication ID
-                for article in articles:
-                    article.publication_id = publication['id']
+                for feed_item in feed_items:
+                    feed_item.article.publication_id = publication['id']
 
-            total_articles = len(articles)
-            
-            # Apply pagination
-            paginated_articles = articles[skip:skip + limit]
-            
-            return paginated_articles, total_articles
+            return feed_items
             
         except (requests.RequestException, ET.ParseError) as e:
             logging.error(f"Error processing RSS feed {feed_url}: {str(e)}")
@@ -674,6 +700,8 @@ class RSSService:
                     'publications': [],
                     'articles_by_publication': {},
                     'total_articles': 0,
+                    'skipped_by_publication': {},
+                    'total_skipped': 0,
                     'date_range': {
                         'from': _cutoff.isoformat(),
                         'to': (_effective_end or datetime.now(timezone.utc)).isoformat(),
@@ -710,7 +738,9 @@ class RSSService:
                 effective_end = None
             
             articles_by_publication = {}
+            skipped_by_publication = {}
             total_articles = 0
+            total_skipped = 0
             
             for publication in publications:
                 pub_id = publication['id']
@@ -719,15 +749,17 @@ class RSSService:
                 if not rss_url:
                     logging.warning(f"No RSS URL for publication {publication.get('title', pub_id)}")
                     articles_by_publication[pub_id] = []
+                    skipped_by_publication[pub_id] = []
                     continue
                 
                 try:
-                    # Fetch articles using the existing method
-                    articles, _ = await self.get_articles(rss_url, skip=0, limit=max_articles_per_publication * 2)
+                    feed_items = await self.get_feed_items(rss_url)
                     
-                    # Filter articles by date
+                    # Filter articles by date; truncated paid previews never use up a cap slot
                     recent_articles = []
-                    for article in articles:
+                    skipped_articles = []
+                    for feed_item in feed_items:
+                        article = feed_item.article
                         if article.date_published and article.date_published >= cutoff_date:
                             if effective_end is None or article.date_published <= effective_end:
                                 # Convert Article object to dictionary for easier handling
@@ -743,25 +775,36 @@ class RSSService:
                                     'publication_publisher': publication.get('publisher', ''),
                                     'remove_images': publication_settings.get(pub_id, False)  # Per-publication setting
                                 }
+                                if feed_item.paywall_reason:
+                                    article_dict.pop('remove_images')
+                                    article_dict['reason'] = feed_item.paywall_reason
+                                    skipped_articles.append(article_dict)
+                                    continue
                                 recent_articles.append(article_dict)
 
                                 if len(recent_articles) >= max_articles_per_publication:
                                     break
                     
                     articles_by_publication[pub_id] = recent_articles
+                    skipped_by_publication[pub_id] = skipped_articles
                     total_articles += len(recent_articles)
+                    total_skipped += len(skipped_articles)
                     
-                    logging.info(f"Found {len(recent_articles)} recent articles for {publication.get('title', pub_id)}")
+                    logging.info(f"Found {len(recent_articles)} recent articles for {publication.get('title', pub_id)}"
+                                 + (f" (skipped {len(skipped_articles)} paywalled)" if skipped_articles else ""))
                     
                 except Exception as e:
                     logging.error(f"Error fetching articles for publication {publication.get('title', pub_id)}: {str(e)}")
                     articles_by_publication[pub_id] = []
+                    skipped_by_publication[pub_id] = []
             
             return {
                 'issue': issue,
                 'publications': publications,
                 'articles_by_publication': articles_by_publication,
                 'total_articles': total_articles,
+                'skipped_by_publication': skipped_by_publication,
+                'total_skipped': total_skipped,
                 'date_range': {
                     'from': cutoff_date.isoformat(),
                     'to': (effective_end or datetime.now(timezone.utc)).isoformat(),

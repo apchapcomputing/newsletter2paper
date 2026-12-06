@@ -12,6 +12,7 @@ from services.rss_service import RSSService
 FEED_URL = "https://example.substack.com/feed"
 PUBLICATION_ID = "08945b32-305a-467e-8117-b4390a47d981"
 SAMPLE_XML = (Path(__file__).parent / "fixtures" / "substack_feed.xml").read_text(encoding="utf-8")
+PAID_XML = (Path(__file__).parent / "fixtures" / "substack_feed_paid.xml").read_text(encoding="utf-8")
 
 
 class MockResponse:
@@ -116,6 +117,27 @@ class TestFeedExtraction(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(article.subtitle), 255)
         self.assertEqual(len(article.author), 255)
         self.assertEqual(len(article.content_url), 512)
+
+
+    @patch("requests.get")
+    async def test_get_feed_items_flags_only_the_truncated_paid_preview(self, mock_get):
+        mock_get.return_value = MockResponse(PAID_XML)
+
+        items = await self.rss_service.get_feed_items(FEED_URL)
+
+        self.assertEqual([(i.article.title, i.paywall_reason) for i in items], [
+            ("Paid post", "paywalled"),
+            ("Free post about paywalls", None),   # mentions the paywall in its text
+            ("Excerpt-only post", None),           # no body, so no verdict
+        ])
+
+    @patch("requests.get")
+    async def test_get_articles_still_returns_every_item_including_paid_ones(self, mock_get):
+        mock_get.return_value = MockResponse(PAID_XML)
+
+        articles, total = await self.rss_service.get_articles(FEED_URL)
+
+        self.assertEqual((len(articles), total), (3, 3))
 
 
 if __name__ == "__main__":
