@@ -203,3 +203,30 @@ The system SHALL allow authenticated users to sign out, invalidating their curre
 - WHEN the app loads or reloads
 - THEN the selection is kept, because `localStorage` is the guest's only copy
 - AND it is cleared only on a transition from signed-in to signed-out
+
+---
+
+### Requirement: Terms of Service and Privacy Policy
+
+The site SHALL publish a Terms of Service (`/terms`) and a Privacy Policy (`/privacy`), and SHALL link both from every footer and from the sign-in dialog.
+
+#### Scenario: Linked from the footers
+
+- WHEN any page of the app or the landing page is shown
+- THEN its footer links to `/terms` and `/privacy`
+
+#### Scenario: Linked at sign-in
+
+- WHEN the sign-in dialog is open
+- THEN it states that continuing means agreeing to the Terms and the Privacy Policy, with links to both in a new tab
+
+#### Scenario: Stated facts match the system
+
+- GIVEN the pages state PDF retention (30 days) and guest-paper retention (14 days)
+- THEN those numbers come from `ui/lib/legal.js`, which must be kept in step with `PDF_RETENTION_DAYS` in the API and the guest cleanup job
+
+#### Scenario: Draft marker
+
+- GIVEN `LEGAL_DRAFT` is true in `ui/lib/legal.js`
+- THEN both pages show a notice that they have not yet been reviewed by a lawyer
+

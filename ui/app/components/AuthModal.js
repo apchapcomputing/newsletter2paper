@@ -12,11 +12,17 @@ import {
     IconButton,
     Divider,
     Alert,
-    CircularProgress
+    CircularProgress,
+    Link as MuiLink
 } from '@mui/material'
 import { Close as CloseIcon } from '@mui/icons-material'
 import { useAuth } from '../../contexts/useAuth'
 import { track } from '../../lib/analytics'
+
+// Read out by screen readers only: the links above open in a new tab.
+const NewTabHint = () => (
+    <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>(opens in a new tab)</span>
+)
 
 export default function AuthModal({ open, onClose, trigger }) {
     useEffect(() => {
@@ -112,6 +118,13 @@ export default function AuthModal({ open, onClose, trigger }) {
                         {message}
                     </Alert>
                 )}
+
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
+                    By continuing you agree to the{' '}
+                    <MuiLink href="/terms" target="_blank" rel="noopener">Terms of Service{' '}<NewTabHint /></MuiLink>
+                    {' '}and the{' '}
+                    <MuiLink href="/privacy" target="_blank" rel="noopener">Privacy Policy{' '}<NewTabHint /></MuiLink>.
+                </Typography>
 
                 {/* Magic Link Form */}
                 <Box component="form" onSubmit={handleMagicLinkSignIn} sx={{ mb: 3 }}>
@@ -213,6 +226,7 @@ export default function AuthModal({ open, onClose, trigger }) {
                     </Button> */}
 
                 </Box>
+
             </DialogContent>
         </Dialog>
     )

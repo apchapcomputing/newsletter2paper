@@ -1,0 +1,12 @@
+/* Terms and Privacy pages; tokens come from the .lp scope in app/welcome/landing.css. Selectors start
+   with .lp so they out-rank landing.css's `.lp p`, `.lp ul` and `.lp a` whatever order the sheets load in. */
+.lp-legal { max-width: 720px; margin: 0 auto; padding: 40px 20px 24px; }
+.lp .lp-legal h1 { font: 800 clamp(30px, 5vw, 44px)/1.1 var(--font-display); letter-spacing: -.02em; margin: 10px 0 8px; }
+.lp .lp-legal h2 { font: 700 20px/26px var(--font-display); margin: 36px 0 8px; }
+.lp .lp-legal p, .lp .lp-legal li { margin-top: 12px; }
+.lp .lp-legal ul { list-style: disc; padding-left: 22px; margin-top: 8px; }
+.lp .lp-legal a { color: var(--secondary); text-decoration-thickness: 2px; }
+.lp .lp-legal__updated { font: 700 13px/16px var(--font-typewriter); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.lp .lp-legal__draft { margin-top: 20px; padding: 12px 16px; background: var(--secondary-soft); border: var(--border) solid var(--secondary); }
+.lp-legal__back { font: 700 12px/16px var(--font-typewriter); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.lp-legal__back:hover { color: var(--secondary); }
