@@ -47,7 +47,18 @@ export default function ArticlePreviewList({ publication, articles, skipped = []
             return <span className="n2p-pub__note n2p-pub__note--error" role="alert" title={error}>Couldn&apos;t load articles{again}</span>
         }
         if (skipped.length > 0) {
-            return <span className="n2p-pub__note">No full articles {windowLabel} · {skippedNote}</span>
+            // Only paid posts: the summary opens the list of their titles.
+            return (
+                <button
+                    type="button"
+                    className="n2p-pub__count"
+                    aria-expanded={expanded}
+                    aria-label={`${expanded ? 'Hide' : 'Show'} ${skipped.length} subscriber-only post${skipped.length !== 1 ? 's' : ''} skipped from ${name}`}
+                    onClick={onToggle}
+                >
+                    No full articles {windowLabel} · {skipped.length} subscriber-only skipped
+                </button>
+            )
         }
         return <span className="n2p-pub__note">No articles {windowLabel}{again}</span>
     }
@@ -71,11 +82,12 @@ export default function ArticlePreviewList({ publication, articles, skipped = []
 /** The expanded article list; the row renders it under its header, outside the toggle's click area. */
 export function ArticleList({ publication, articles, skipped = [], expanded = false }) {
     const name = publication?.title || publication?.name || ''
-    if (!articles || articles.length === 0) return null
+    const hasArticles = articles && articles.length > 0
+    if (!hasArticles && skipped.length === 0) return null
     return (
         <>
             <Collapse in={expanded} className="n2p-pub__list">
-                <ul className="n2p-arts">
+                {hasArticles && <ul className="n2p-arts">
                     {articles.map((article, index) => (
                         <li key={article.id || index} className="n2p-art">
                             <a className="n2p-art__title" href={article.content_url} target="_blank" rel="noopener noreferrer">
@@ -88,7 +100,7 @@ export function ArticleList({ publication, articles, skipped = [], expanded = fa
                             {article.subtitle && <p className="n2p-art__excerpt">{article.subtitle}</p>}
                         </li>
                     ))}
-                </ul>
+                </ul>}
                 {skipped.length > 0 && (
                     <div className="n2p-arts__skipped">
                         <p className="n2p-pub__note">Subscriber-only, left out:</p>

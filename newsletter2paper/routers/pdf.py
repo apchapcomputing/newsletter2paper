@@ -197,6 +197,8 @@ async def generate_pdf_for_issue(
         )
         
         if not result['success']:
+            if result.get('paywalled'):
+                raise HTTPException(status_code=404, detail=result['error'])
             analytics.capture_exception(
                 PDFGenerationError(result.get('error') or 'PDF generation failed'),
                 *analytics.request_context(request, issue_id=issue_id, layout=effective_layout_type, stage='render'),

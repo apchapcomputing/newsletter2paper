@@ -150,7 +150,7 @@ For Substack the marker is structural: the last block of the item's body is a pa
 
 - GIVEN `max_articles_per_publication: 3` and a feed where four in-window items are paid and four are free
 - WHEN articles are fetched
-- THEN the three newest free items are returned
+- THEN the first three free items in feed order are returned
 
 #### Scenario: No body, no verdict
 

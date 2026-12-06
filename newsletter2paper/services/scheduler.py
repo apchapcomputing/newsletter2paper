@@ -277,6 +277,11 @@ class SchedulerService:
                     logger.info(f"No articles for issue {claim.issue_id}; skipping")
                     self._skip(claim, issue, delivery, now, force)
                     return {'success': True, 'error': None}
+                if result.get('paywalled'):
+                    # Every page was subscriber-only: retrying cannot change that, same as "no articles".
+                    logger.info(f"Issue {claim.issue_id}: every article was paywalled; skipping")
+                    self._skip(claim, issue, delivery, now, force)
+                    return {'success': True, 'error': None}
                 if not (result.get('success') and result.get('pdf_url')):
                     err = str(result.get('error') or 'unknown error')
                     self._fail(claim, issue, delivery, f"pdf: {err}", now, force)

@@ -324,3 +324,20 @@ func TestAllPaywalled(t *testing.T) {
 		t.Error("no errors at all is not a paywall: want false")
 	}
 }
+
+func TestFetchArticle_EachPaywallSelectorIsEnoughOnItsOwn(t *testing.T) {
+	cases := map[string]string{
+		"data-testid": `<div data-testid="paywall"><h2>Keep reading</h2></div>`,
+		"class":       `<div class="paywall"><h2>Keep reading</h2></div>`,
+	}
+	for name, marker := range cases {
+		t.Run(name, func(t *testing.T) {
+			srv := serve(t, 200, `<html><body><h1 class="post-title published">Paid</h1>
+<div class="available-content"><p>Preview only.</p></div>`+marker+`</body></html>`)
+
+			if _, _, err := FetchArticle(context.Background(), srv.URL+"/p/paid"); !errors.Is(err, ErrPaywalled) {
+				t.Fatalf("err = %v, want ErrPaywalled", err)
+			}
+		})
+	}
+}

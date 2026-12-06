@@ -13,7 +13,6 @@ def preview(tail):
 
 @pytest.mark.parametrize("tail, link", [
     (f'<p><a href="{LINK}">Read more</a></p>', LINK),
-    (f'<p><a href="{LINK}?utm_source=substack&utm_medium=email">Read more</a></p>', LINK),
     (f'<p><a href="{LINK}/">Lire la suite</a></p>\n', LINK),                      # localised label, trailing slash/newline
     ('<p><a href="https://example.substack.com/p/x">Read more</a></p>', "http://example.substack.com/p/x"),
     ('<p><a href="https://newsletter.example.org/p/x">Read more</a></p>', "https://newsletter.example.org/p/x"),
@@ -22,7 +21,17 @@ def test_truncated_paid_preview_is_flagged(tail, link):
     assert detect_paywall(preview(tail), link) == PAYWALLED
 
 
+SHARE_BUTTON = (f'<p class="button-wrapper" data-component-name="ButtonCreateButton"><a class="button primary" '
+                f'href="{LINK}?utm_source=substack&utm_medium=email&utm_content=share&action=share"><span>Share</span></a></p>')
+
+
 @pytest.mark.parametrize("html", [
+    # Real free posts end with a Share button linking to their own page; they must be kept.
+    f"<p>Full body of a free post.</p>{SHARE_BUTTON}",
+    f'<p>Body</p><p><a href="{LINK}?utm_source=substack">Read more</a></p>',      # a query means it is not the bare tail
+    f'<p>Body</p><p><a href="{LINK}#comments">Read more</a></p>',
+    f'<p>Body</p><p class="button-wrapper"><a href="{LINK}">Read more</a></p>',   # styled as a button
+    f'<p>Body</p><p><a class="button primary" href="{LINK}">Read more</a></p>',
     "<p>I want to bring an older article out from behind the paywall. Subscribe to read more.</p><p>The end.</p>",
     f'<p>Body</p><p><a href="https://other.example.com/p/else">Read more</a></p>',   # points elsewhere
     f'<p>Body</p><p>Want more? <a href="{LINK}">Read more</a></p>',                  # link inside a sentence

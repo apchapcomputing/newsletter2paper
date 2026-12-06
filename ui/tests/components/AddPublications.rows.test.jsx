@@ -78,11 +78,15 @@ describe('publication rows', () => {
         expect(screen.getByRole('button', { name: /Show 1 article from Kyla/ })).toBeInTheDocument()
     })
 
-    it('says "No full articles" instead of "No articles" when only paid posts were found', () => {
-        const skipped = [{ id: 's1', title: 'A' }, { id: 's2', title: 'B' }]
+    it('says "No full articles" instead of "No articles" when only paid posts were found, and opens their titles', () => {
+        const skipped = [{ id: 's1', title: 'Paid A', content_url: 'https://x/a' }, { id: 's2', title: 'Paid B', content_url: 'https://x/b' }]
         renderRows({ p1: { status: 'loaded', articles: [], skipped, error: '' } })
-        expect(screen.getByText(/^No full articles in the last week/)).toBeInTheDocument()
-        expect(screen.getByText('2 subscriber-only posts skipped')).toBeInTheDocument()
+        const toggle = screen.getByRole('button', { name: /Show 2 subscriber-only posts skipped from Economics/ })
+        expect(toggle).toHaveTextContent(/^No full articles in the last week · 2 subscriber-only skipped/)
+        expect(toggle).toHaveAttribute('aria-expanded', 'false')
+        fireEvent.click(toggle)
+        expect(screen.getByRole('link', { name: 'Paid A' })).toHaveAttribute('href', 'https://x/a')
+        expect(screen.getByRole('link', { name: 'Paid B' })).toBeInTheDocument()
     })
 
     it('lists the skipped titles, linked, when the row is expanded', () => {

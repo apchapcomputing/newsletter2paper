@@ -117,7 +117,7 @@ const AddPublications = forwardRef(({ onOpenSearch, onSaveIssue, isPopulatingPub
                             const pubState = previews.previewFor(publication.id)
                             const removeImages = Boolean(publication.remove_images)
                             const isOpen = openIds.has(publication.id)
-                            const hasArticles = (pubState.articles?.length || 0) > 0
+                            const hasArticles = (pubState.articles?.length || 0) > 0 || (pubState.skipped?.length || 0) > 0
                             const author = authorLine(name, publication.publisher || publication.handle)
 
                             return (

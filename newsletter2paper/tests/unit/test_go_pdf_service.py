@@ -90,7 +90,7 @@ class TestExecuteGoCli:
                 svc._execute_go_cli(Path("a"), Path("b"))
 
 
-def fake_go(write_pdf=True, returncode=0, stderr=""):
+def fake_go(write_pdf=True, returncode=0, stderr="", stdout=""):
     """Stand-in for subprocess.run that behaves like makepdf: reads the JSON, writes the PDF."""
     seen = {}
 
@@ -101,7 +101,7 @@ def fake_go(write_pdf=True, returncode=0, stderr=""):
         seen["pdf_path"] = out
         if write_pdf:
             out.write_bytes(b"%PDF-1.7 fake")
-        return subprocess.CompletedProcess(cmd, returncode, "", stderr)
+        return subprocess.CompletedProcess(cmd, returncode, stdout, stderr)
 
     return run, seen
 
@@ -156,7 +156,24 @@ class TestGeneratePdf:
 
         assert not result["success"]
         assert result["error"] == "No full articles available: every article was subscriber-only"
+        assert result["paywalled"] is True
         svc.storage.upload_pdf.assert_not_called()
+
+    async def test_articles_count_is_what_makepdf_actually_printed(self, svc):
+        runner, _ = fake_go(stdout="Fetching 2 articles...\n✅ Successfully processed 1 articles (with 1 errors)\n")
+        two = self.ARTICLES + [{"title": "Paywalled", "content_url": "https://e.com/b"}]
+
+        with patch("services.go_pdf_service.subprocess.run", side_effect=runner):
+            result = await svc.generate_pdf_from_issue("issue-1", two, {"id": "issue-1", "title": "My Issue"})
+
+        assert result["success"] and result["articles_count"] == 1
+
+    async def test_articles_count_stays_the_input_size_when_nothing_was_dropped(self, svc):
+        runner, _ = fake_go(stdout=f"✅ Successfully processed {len(self.ARTICLES)} articles\n")
+
+        result = await self.generate(svc, runner)
+
+        assert result["articles_count"] == len(self.ARTICLES)
 
     async def test_exit_zero_without_a_pdf_is_still_a_failure(self, svc):
         runner, _ = fake_go(write_pdf=False)

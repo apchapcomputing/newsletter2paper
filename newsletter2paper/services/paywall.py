@@ -13,22 +13,33 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 PAYWALLED = "paywalled"
 
 
-def _same_page(a: str, b: str) -> bool:
-    """Compare two URLs by host and path, ignoring scheme, `www.`, query, fragment and a trailing slash."""
+def _is_item_link(href: str, item_link: str) -> bool:
+    """True if `href` is the item's own link: same host and path (ignoring scheme, `www.` and a
+    trailing slash) and carrying no query string or fragment.
+
+    The query matters: a post's own "Share" button links to the same page with
+    `?utm_source=substack&action=share`, and a free post may end with it. Substack's "Read more"
+    tail is the bare link.
+    """
     def key(url: str):
         parsed = urlparse(url.strip())
         host = (parsed.hostname or "").lower()
         if host.startswith("www."):
             host = host[4:]
-        return host, parsed.path.rstrip("/")
+        return host, parsed.path.rstrip("/"), parsed.query, parsed.fragment
 
-    ka, kb = key(a), key(b)
-    return bool(ka[0]) and ka == kb
+    ha, hb = key(href), key(item_link)
+    return bool(ha[0]) and ha[:2] == hb[:2] and not ha[2] and not ha[3]
+
+
+def _is_button(tag: Tag) -> bool:
+    classes = " ".join(tag.get("class") or [])
+    return "button" in classes
 
 
 def _substack_read_more(content_html: str, item_link: str) -> bool:
     """Substack feeds truncate paid posts to a preview whose last block is a paragraph
-    holding nothing but a link back to the post itself ("Read more")."""
+    holding nothing but a bare link back to the post itself ("Read more")."""
     soup = BeautifulSoup(content_html, "html.parser")
     last = next((n for n in reversed(soup.contents)
                  if isinstance(n, Tag) or (isinstance(n, NavigableString) and n.strip())), None)
@@ -38,11 +49,14 @@ def _substack_read_more(content_html: str, item_link: str) -> bool:
     if len(links) != 1:
         return False
     link = links[0]
+    # Substack's own widgets (Share, Subscribe) are buttons; the "Read more" tail is a plain link.
+    if _is_button(last) or _is_button(link):
+        return False
     # The link must be the whole paragraph, not a link inside a sentence.
     if last.get_text().strip() != link.get_text().strip():
         return False
     href = link.get("href")
-    return bool(href) and _same_page(href, item_link)
+    return bool(href) and _is_item_link(href, item_link)
 
 
 # Per-platform detectors; add Ghost, Beehiiv, ... here as their fetchers land.
