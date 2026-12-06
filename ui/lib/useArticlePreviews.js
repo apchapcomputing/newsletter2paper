@@ -11,10 +11,10 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const MAX_RETRIES = 3
 const RETRY_DELAYS = [500, 1000, 2000] // Exponential backoff
 
-const LOADING = { status: 'loading', articles: [], error: '' }
-const EMPTY = { status: 'loaded', articles: [], error: '' }
+const LOADING = { status: 'loading', articles: [], skipped: [], error: '' }
+const EMPTY = { status: 'loaded', articles: [], skipped: [], error: '' }
 // Nothing can be asked yet: the issue is not saved, or the publication has no database id.
-const WAITING = { status: 'waiting', articles: [], error: '' }
+const WAITING = { status: 'waiting', articles: [], skipped: [], error: '' }
 
 /**
  * Articles that would be printed for each selected publication, for the current article window.
@@ -79,16 +79,18 @@ export function useArticlePreviews() {
 
             if (result.success && result.data) {
                 const articles = result.data.articles_by_publication?.[pubId] || []
+                // Subscriber-only posts the API left out: a real answer, so no reason to ask again.
+                const skipped = result.data.skipped_by_publication?.[pubId] || []
                 const pubExists = live.current.selectedPublications.some(p => p.id === pubId)
 
                 // Retry for preset windows only: for a custom range, 0 articles is a valid answer.
-                if (articles.length === 0 && pubExists && retryCount < MAX_RETRIES && !isCustom) {
+                if (articles.length === 0 && skipped.length === 0 && pubExists && retryCount < MAX_RETRIES && !isCustom) {
                     logger.log(`🔄 Retry ${retryCount + 1}/${MAX_RETRIES} for publication ${pubId} after ${RETRY_DELAYS[retryCount]}ms`)
                     setTimeout(() => fetchFor(pubId, { retryCount: retryCount + 1, generation: gen }), RETRY_DELAYS[retryCount])
                     return
                 }
 
-                setEntry({ status: 'loaded', articles, error: '' })
+                setEntry({ status: 'loaded', articles, skipped, error: '' })
                 logger.log(`✅ Loaded ${articles.length} articles for "${key}" / ${pubId}`)
             } else {
                 setEntry(EMPTY)
@@ -97,7 +99,7 @@ export function useArticlePreviews() {
         } catch (error) {
             if (!current()) return
             logger.error(`Error fetching articles for publication ${pubId}:`, error)
-            setEntry({ status: 'error', articles: [], error: error.message })
+            setEntry({ status: 'error', articles: [], skipped: [], error: error.message })
             inFlight.current.delete(flightKey)
         }
     }, [])

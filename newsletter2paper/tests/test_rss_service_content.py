@@ -348,9 +348,10 @@ class TestIssueArticleFetching(unittest.IsolatedAsyncioTestCase):
             MagicMock(data=publications_data)
         ]
         
-        # Mock get_articles method
-        with patch.object(self.rss_service, 'get_articles') as mock_get_articles:
+        # Mock get_feed_items method
+        with patch.object(self.rss_service, 'get_feed_items') as mock_get_feed_items:
             from models import Article
+            from services.rss_service import FeedItem
             from uuid import uuid4
             
             mock_article = Article(
@@ -362,7 +363,7 @@ class TestIssueArticleFetching(unittest.IsolatedAsyncioTestCase):
                 date_published=datetime.now(timezone.utc)
             )
             
-            mock_get_articles.return_value = ([mock_article], 1)
+            mock_get_feed_items.return_value = [FeedItem(mock_article)]
             
             result = await self.rss_service.fetch_recent_articles_for_issue(issue_id)
             
@@ -414,8 +415,8 @@ class TestIssueArticleFetching(unittest.IsolatedAsyncioTestCase):
             }])
         ]
         
-        with patch.object(self.rss_service, 'get_articles') as mock_get_articles:
-            mock_get_articles.return_value = ([], 0)
+        with patch.object(self.rss_service, 'get_feed_items') as mock_get_feed_items:
+            mock_get_feed_items.return_value = []
             
             await self.rss_service.fetch_recent_articles_for_issue(
                 issue_id,
@@ -423,12 +424,8 @@ class TestIssueArticleFetching(unittest.IsolatedAsyncioTestCase):
                 max_articles_per_publication=10
             )
             
-            # Verify get_articles was called with correct limit
-            mock_get_articles.assert_called_with(
-                'https://example.com/feed1',
-                skip=0,
-                limit=20  # max_articles_per_publication * 2
-            )
+            # The whole feed is read: the cap applies after paid previews are set aside
+            mock_get_feed_items.assert_called_with('https://example.com/feed1')
 
 
 if __name__ == '__main__':

@@ -89,6 +89,9 @@ func main() {
 	}
 
 	if len(articles) == 0 {
+		if fetch.AllPaywalled(errs) {
+			log.Fatal("every article is behind a paywall; cannot generate PDF")
+		}
 		log.Fatal("no articles successfully fetched; cannot generate PDF")
 	}
 

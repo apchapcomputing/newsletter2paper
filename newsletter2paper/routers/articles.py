@@ -78,6 +78,7 @@ async def fetch_articles_for_issue(
             "success": True,
             "data": result,
             "message": f"Fetched {result['total_articles']} articles from {len(result['publications'])} publications"
+                       + (f" ({result['total_skipped']} subscriber-only posts skipped)" if result.get('total_skipped') else "")
         }
         
     except ValueError as e:

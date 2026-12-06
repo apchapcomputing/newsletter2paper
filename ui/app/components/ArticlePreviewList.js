@@ -13,8 +13,11 @@ const formatDate = (dateString) => {
  * What one publication would print: an inline summary for the row's single line (a count that
  * toggles the list, a quiet "No articles" note, a skeleton or an error) The list itself is the
  * named `ArticleList` export, which the row lays out under its header.
+ *
+ * `skipped` are subscriber-only posts the API left out (truncated previews of paid posts); they are
+ * mentioned, never printed.
  */
-export default function ArticlePreviewList({ publication, articles, status = 'loaded', error, windowLabel = 'this window', expanded = false, onToggle, onRetry }) {
+export default function ArticlePreviewList({ publication, articles, skipped = [], status = 'loaded', error, windowLabel = 'this window', expanded = false, onToggle, onRetry }) {
     const name = publication?.title || publication?.name || 'this publication'
 
     if (status === 'loading') {
@@ -25,6 +28,12 @@ export default function ArticlePreviewList({ publication, articles, status = 'lo
     if (status === 'waiting') {
         return <span className="n2p-pub__note">Articles appear once the paper is saved</span>
     }
+
+    const skippedNote = skipped.length > 0 && (
+        <span className="n2p-pub__note" title={skipped.map(a => a.title).join('\n')}>
+            {skipped.length} subscriber-only post{skipped.length !== 1 ? 's' : ''} skipped
+        </span>
+    )
 
     const again = onRetry && (
         <>
@@ -37,11 +46,25 @@ export default function ArticlePreviewList({ publication, articles, status = 'lo
         if (status === 'error' || error) {
             return <span className="n2p-pub__note n2p-pub__note--error" role="alert" title={error}>Couldn&apos;t load articles{again}</span>
         }
+        if (skipped.length > 0) {
+            // Only paid posts: the summary opens the list of their titles.
+            return (
+                <button
+                    type="button"
+                    className="n2p-pub__count"
+                    aria-expanded={expanded}
+                    aria-label={`${expanded ? 'Hide' : 'Show'} ${skipped.length} subscriber-only post${skipped.length !== 1 ? 's' : ''} skipped from ${name}`}
+                    onClick={onToggle}
+                >
+                    No full articles {windowLabel} · {skipped.length} subscriber-only skipped
+                </button>
+            )
+        }
         return <span className="n2p-pub__note">No articles {windowLabel}{again}</span>
     }
 
     return (
-        <>
+        <span className="n2p-pub__sum">
             <button
                 type="button"
                 className="n2p-pub__count"
@@ -51,18 +74,20 @@ export default function ArticlePreviewList({ publication, articles, status = 'lo
             >
                 {articles.length} article{articles.length !== 1 ? 's' : ''}
             </button>
-        </>
+            {skippedNote && <> · {skippedNote}</>}
+        </span>
     )
 }
 
 /** The expanded article list; the row renders it under its header, outside the toggle's click area. */
-export function ArticleList({ publication, articles, expanded = false }) {
+export function ArticleList({ publication, articles, skipped = [], expanded = false }) {
     const name = publication?.title || publication?.name || ''
-    if (!articles || articles.length === 0) return null
+    const hasArticles = articles && articles.length > 0
+    if (!hasArticles && skipped.length === 0) return null
     return (
         <>
             <Collapse in={expanded} className="n2p-pub__list">
-                <ul className="n2p-arts">
+                {hasArticles && <ul className="n2p-arts">
                     {articles.map((article, index) => (
                         <li key={article.id || index} className="n2p-art">
                             <a className="n2p-art__title" href={article.content_url} target="_blank" rel="noopener noreferrer">
@@ -75,7 +100,21 @@ export function ArticleList({ publication, articles, expanded = false }) {
                             {article.subtitle && <p className="n2p-art__excerpt">{article.subtitle}</p>}
                         </li>
                     ))}
-                </ul>
+                </ul>}
+                {skipped.length > 0 && (
+                    <div className="n2p-arts__skipped">
+                        <p className="n2p-pub__note">Subscriber-only, left out:</p>
+                        <ul className="n2p-arts">
+                            {skipped.map((article, index) => (
+                                <li key={article.id || index} className="n2p-art">
+                                    <a className="n2p-art__title" href={article.content_url} target="_blank" rel="noopener noreferrer">
+                                        {article.title}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
             </Collapse>
         </>
     )

@@ -21,6 +21,24 @@ import (
 	"pdf-maker/internal/media"
 )
 
+// ErrPaywalled is returned when the page itself shows a subscriber paywall, so the
+// body we could extract is only a preview.
+var ErrPaywalled = errors.New("article is paywalled")
+
+// AllPaywalled reports whether there are errors and every one of them is ErrPaywalled, so a run
+// that produced no articles can say why instead of failing generically.
+func AllPaywalled(errs []error) bool {
+	if len(errs) == 0 {
+		return false
+	}
+	for _, e := range errs {
+		if !errors.Is(e, ErrPaywalled) {
+			return false
+		}
+	}
+	return true
+}
+
 // FetchAndSaveArticle downloads the HTML for the given article URL and saves it to disk.
 // It returns the absolute path to the saved file.
 // Behavior:
@@ -65,6 +83,12 @@ func FetchArticleWithImages(ctx context.Context, pageURL string, imageDownloader
     // Parse the document
     doc, err := goquery.NewDocumentFromReader(bytes.NewReader(raw))
     if err != nil { return nil, nil, fmt.Errorf("parse html: %w", err) }
+
+    // A paywalled Substack page carries the free preview in div.available-content, which would
+    // print as if it were the whole article. Leave it out instead.
+    if doc.Find("[data-testid='paywall'], div.paywall").Length() > 0 {
+        return nil, raw, ErrPaywalled
+    }
 
     a := &art.Article{ Link: pageURL }
 

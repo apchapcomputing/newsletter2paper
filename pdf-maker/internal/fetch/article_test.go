@@ -2,6 +2,8 @@ package fetch
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -273,5 +275,69 @@ func TestFetchArticlesConcurrent_NoURLs(t *testing.T) {
 	arts, errs := FetchArticlesConcurrent(context.Background(), nil, 4)
 	if arts != nil || errs != nil {
 		t.Errorf("got %v %v", arts, errs)
+	}
+}
+
+const paywalledPage = `<!doctype html><html><body>
+<h1 class="post-title published">Paid Post</h1>
+<div class="available-content"><div class="body markup"><p>Only the free preview.</p></div></div>
+<div class="paywall" data-testid="paywall" data-component-name="Paywall"><h2>Keep reading with a 7-day free trial</h2></div>
+</body></html>`
+
+func TestFetchArticle_PaywalledPageReturnsErrPaywalled(t *testing.T) {
+	srv := serve(t, 200, paywalledPage)
+
+	a, _, err := FetchArticle(context.Background(), srv.URL+"/p/paid-post")
+
+	if !errors.Is(err, ErrPaywalled) {
+		t.Fatalf("err = %v, want ErrPaywalled", err)
+	}
+	if a != nil {
+		t.Errorf("a paywalled article must not be returned, got %+v", a)
+	}
+}
+
+func TestFetchArticle_FreePageMentioningPaywallIsKept(t *testing.T) {
+	srv := serve(t, 200, `<html><body><h1 class="post-title published">Free</h1>
+<div class="available-content"><p>We are lifting the paywall on old posts.</p></div></body></html>`)
+
+	a, _, err := FetchArticle(context.Background(), srv.URL+"/p/free")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(a.Content, "lifting the paywall") {
+		t.Errorf("content = %q", a.Content)
+	}
+}
+
+func TestAllPaywalled(t *testing.T) {
+	paid := fmt.Errorf("https://x/p/a: %w", ErrPaywalled)
+	other := errors.New("unexpected status 404")
+
+	if !AllPaywalled([]error{paid, paid}) {
+		t.Error("only paywalled errors: want true")
+	}
+	if AllPaywalled([]error{paid, other}) {
+		t.Error("a different failure among them: want false")
+	}
+	if AllPaywalled(nil) || AllPaywalled([]error{}) {
+		t.Error("no errors at all is not a paywall: want false")
+	}
+}
+
+func TestFetchArticle_EachPaywallSelectorIsEnoughOnItsOwn(t *testing.T) {
+	cases := map[string]string{
+		"data-testid": `<div data-testid="paywall"><h2>Keep reading</h2></div>`,
+		"class":       `<div class="paywall"><h2>Keep reading</h2></div>`,
+	}
+	for name, marker := range cases {
+		t.Run(name, func(t *testing.T) {
+			srv := serve(t, 200, `<html><body><h1 class="post-title published">Paid</h1>
+<div class="available-content"><p>Preview only.</p></div>`+marker+`</body></html>`)
+
+			if _, _, err := FetchArticle(context.Background(), srv.URL+"/p/paid"); !errors.Is(err, ErrPaywalled) {
+				t.Fatalf("err = %v, want ErrPaywalled", err)
+			}
+		})
 	}
 }

@@ -26,6 +26,31 @@ and uploading the result to Supabase Storage.
 - WHEN PDF generation is triggered
 - THEN the system returns an error indicating no articles were found
 
+#### Scenario: Only subscriber-only posts found
+
+- GIVEN every article in the window was skipped as paywalled (see articles: Paywalled Article Exclusion)
+- WHEN PDF generation is triggered
+- THEN the 404 detail reads "No full articles found for the specified issue and date range (N subscriber-only posts skipped)"
+
+#### Scenario: Skips are reported on success
+
+- GIVEN some articles in the window were skipped as paywalled
+- WHEN `POST /pdf/generate/{issue_id}` succeeds
+- THEN the response includes `skipped_paywalled` with the number skipped
+
+#### Scenario: Paywalled page is left out at fetch time
+
+- GIVEN an article whose page contains a paywall element (`[data-testid='paywall']` or `div.paywall`)
+- WHEN the PDF maker fetches it
+- THEN the fetch fails with `ErrPaywalled`, the article is left out of the PDF, and the error is logged with the others
+
+#### Scenario: Every fetched page is paywalled
+
+- GIVEN every article the PDF maker fetched failed with `ErrPaywalled`
+- WHEN generation runs
+- THEN the PDF maker exits with "every article is behind a paywall; cannot generate PDF"
+- AND the API reports "No full articles available: every article was subscriber-only" instead of a generic failure
+
 ---
 
 ### Requirement: Layout Selection

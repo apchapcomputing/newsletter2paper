@@ -277,6 +277,11 @@ class SchedulerService:
                     logger.info(f"No articles for issue {claim.issue_id}; skipping")
                     self._skip(claim, issue, delivery, now, force)
                     return {'success': True, 'error': None}
+                if result.get('paywalled'):
+                    # Every page was subscriber-only: retrying cannot change that, same as "no articles".
+                    logger.info(f"Issue {claim.issue_id}: every article was paywalled; skipping")
+                    self._skip(claim, issue, delivery, now, force)
+                    return {'success': True, 'error': None}
                 if not (result.get('success') and result.get('pdf_url')):
                     err = str(result.get('error') or 'unknown error')
                     self._fail(claim, issue, delivery, f"pdf: {err}", now, force)
@@ -323,6 +328,8 @@ class SchedulerService:
         articles_data = await rss.fetch_recent_articles_for_issue(
             issue_id, max_articles_per_publication=MAX_ARTICLES_PER_PUBLICATION, start_date=since, end_date=until
         )
+        if articles_data and articles_data.get('total_skipped'):
+            logger.info(f"Issue {issue_id}: skipped {articles_data['total_skipped']} paywalled articles")
         if not articles_data or articles_data.get('total_articles', 0) == 0:
             return None
         capped = sum(1 for articles in articles_data.get('articles_by_publication', {}).values()

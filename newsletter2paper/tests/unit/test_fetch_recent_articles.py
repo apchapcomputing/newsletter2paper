@@ -11,7 +11,7 @@ from uuid import uuid4
 import pytest
 
 from models import Article
-from services.rss_service import RSSService
+from services.rss_service import FeedItem, RSSService
 from tests.unit.conftest import FakeSupabase
 
 UTC = timezone.utc
@@ -30,18 +30,18 @@ def link(pub_id, feed="https://e.com/{id}/feed", remove_images=False, title=None
 
 
 def make_service(links, feeds):
-    """feeds: {feed_url: [Article,...] | Exception}"""
+    """feeds: {feed_url: [Article | (Article, paywall_reason), ...] | Exception}"""
     service = RSSService()
     service.db = FakeSupabase({("issues", "select"): [{"id": "issue-1", "title": "T"}],
                                ("issue_publications", "select"): links})
 
-    async def get_articles(url, skip=0, limit=10):
+    async def get_feed_items(url):
         result = feeds[url]
         if isinstance(result, Exception):
             raise result
-        return result[skip:skip + limit], len(result)
+        return [FeedItem(*entry) if isinstance(entry, tuple) else FeedItem(entry) for entry in result]
 
-    service.get_articles = AsyncMock(side_effect=get_articles)
+    service.get_feed_items = AsyncMock(side_effect=get_feed_items)
     return service
 
 
@@ -88,14 +88,13 @@ class TestWindow:
 
 @pytest.mark.asyncio
 class TestPerPublication:
-    async def test_cap_keeps_the_first_n_in_feed_order_and_reads_extra_to_survive_filtering(self):
-        feed = [article(f"a{i}", NOW - timedelta(hours=i + 1)) for i in range(8)]
+    async def test_cap_keeps_the_first_n_in_feed_order_after_the_date_filter(self):
+        feed = [article("old", NOW - timedelta(days=30))] + [article(f"a{i}", NOW - timedelta(hours=i + 1)) for i in range(8)]
         service = make_service([link("p1")], {"https://e.com/p1/feed": feed})
 
         result = await service.fetch_recent_articles_for_issue("issue-1", max_articles_per_publication=3)
 
         assert [a["title"] for a in result["articles_by_publication"]["p1"]] == ["a0", "a1", "a2"]
-        assert service.get_articles.await_args.kwargs["limit"] == 6  # 2x so old items skipped by the date filter don't starve the cap
 
     async def test_articles_carry_publication_metadata_and_that_publications_remove_images_flag(self):
         links = [link("p1", remove_images=True), link("p2", remove_images=False)]
@@ -124,7 +123,7 @@ class TestPerPublication:
         result = await service.fetch_recent_articles_for_issue("issue-1")
 
         assert result["articles_by_publication"] == {"p1": []}
-        service.get_articles.assert_not_awaited()
+        service.get_feed_items.assert_not_awaited()
 
     async def test_dangling_junction_rows_are_ignored(self):
         service = make_service([{"remove_images": False, "publications": None}, link("p1")],
@@ -155,3 +154,59 @@ class TestIssueLookup:
         result = await make_service([], {}).fetch_recent_articles_for_issue("issue-1")
         assert result["total_articles"] == 0 and result["publications"] == [] and result["articles_by_publication"] == {}
         assert {"from", "to", "days_back", "custom"} <= set(result["date_range"])
+
+
+@pytest.mark.asyncio
+class TestPaywall:
+    """Truncated previews of paid posts are left out and reported, never printed."""
+
+    async def test_paywalled_item_is_excluded_and_listed_as_skipped(self):
+        paid = article("paid", NOW - timedelta(hours=1))
+        feed = [(paid, "paywalled"), article("free", NOW - timedelta(hours=2))]
+        service = make_service([link("p1")], {"https://e.com/p1/feed": feed})
+
+        result = await service.fetch_recent_articles_for_issue("issue-1")
+
+        assert [a["title"] for a in result["articles_by_publication"]["p1"]] == ["free"]
+        assert result["total_articles"] == 1 and result["total_skipped"] == 1
+        (skipped,) = result["skipped_by_publication"]["p1"]
+        assert skipped == {"id": str(paid.id), "title": "paid", "subtitle": None, "author": "A",
+                           "content_url": "https://e.com/paid", "date_published": paid.date_published.isoformat(),
+                           "publication_id": "p1", "publication_title": "Pub p1",
+                           "publication_publisher": "Publisher p1", "reason": "paywalled"}
+
+    async def test_paid_items_do_not_use_up_cap_slots(self):
+        feed = [(article(f"paid{i}", NOW - timedelta(hours=i + 1)), "paywalled") for i in range(4)]
+        feed += [article(f"free{i}", NOW - timedelta(hours=10 + i)) for i in range(4)]
+        service = make_service([link("p1")], {"https://e.com/p1/feed": feed})
+
+        result = await service.fetch_recent_articles_for_issue("issue-1", max_articles_per_publication=3)
+
+        assert [a["title"] for a in result["articles_by_publication"]["p1"]] == ["free0", "free1", "free2"]
+        assert result["total_articles"] == 3
+
+    async def test_paid_items_outside_the_window_are_not_reported(self):
+        feed = [(article("old-paid", NOW - timedelta(days=30)), "paywalled"), article("free", NOW)]
+        service = make_service([link("p1")], {"https://e.com/p1/feed": feed})
+
+        result = await service.fetch_recent_articles_for_issue("issue-1", days_back=7)
+
+        assert result["skipped_by_publication"]["p1"] == [] and result["total_skipped"] == 0
+
+    async def test_every_article_paid_leaves_nothing_to_print_but_still_reports_the_skips(self):
+        feed = [(article("a", NOW), "paywalled"), (article("b", NOW), "paywalled")]
+        service = make_service([link("p1")], {"https://e.com/p1/feed": feed})
+
+        result = await service.fetch_recent_articles_for_issue("issue-1")
+
+        assert result["total_articles"] == 0 and result["total_skipped"] == 2
+
+    async def test_result_shape_has_skip_keys_for_every_path(self):
+        no_pubs = await make_service([], {}).fetch_recent_articles_for_issue("issue-1")
+        no_feed = await make_service([link("p1", feed=None)], {}).fetch_recent_articles_for_issue("issue-1")
+        broken = await make_service([link("p1")], {"https://e.com/p1/feed": RuntimeError("down")}
+                                    ).fetch_recent_articles_for_issue("issue-1")
+
+        assert (no_pubs["skipped_by_publication"], no_pubs["total_skipped"]) == ({}, 0)
+        assert (no_feed["skipped_by_publication"], no_feed["total_skipped"]) == ({"p1": []}, 0)
+        assert (broken["skipped_by_publication"], broken["total_skipped"]) == ({"p1": []}, 0)

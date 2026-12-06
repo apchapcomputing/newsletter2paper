@@ -19,6 +19,15 @@ router = APIRouter(prefix="/pdf", tags=["pdf"])
 pdf_service = GoPDFService(use_docker=True, shared_dir="/shared")
 
 
+def _no_articles_detail(articles_data: Optional[dict]) -> str:
+    """404 text when nothing is printable; says so when subscriber-only previews were left out."""
+    skipped = (articles_data or {}).get('total_skipped', 0)
+    if skipped:
+        return ("No full articles found for the specified issue and date range "
+                f"({skipped} subscriber-only {'post' if skipped == 1 else 'posts'} skipped)")
+    return "No articles found for the specified issue and date range"
+
+
 def _parse_date_param(value: Optional[str], param_name: str) -> Optional[datetime]:
     """Parse an ISO 8601 date string into a UTC-aware datetime."""
     if value is None:
@@ -142,10 +151,7 @@ async def generate_pdf_for_issue(
         )
         
         if not articles_data or articles_data['total_articles'] == 0:
-            raise HTTPException(
-                status_code=404,
-                detail="No articles found for the specified issue and date range"
-            )
+            raise HTTPException(status_code=404, detail=_no_articles_detail(articles_data))
         
         issue_info = articles_data['issue']
         
@@ -191,6 +197,8 @@ async def generate_pdf_for_issue(
         )
         
         if not result['success']:
+            if result.get('paywalled'):
+                raise HTTPException(status_code=404, detail=result['error'])
             analytics.capture_exception(
                 PDFGenerationError(result.get('error') or 'PDF generation failed'),
                 *analytics.request_context(request, issue_id=issue_id, layout=effective_layout_type, stage='render'),
@@ -205,7 +213,8 @@ async def generate_pdf_for_issue(
             "articles_count": result['articles_count'],
             "layout_type": result.get('layout_type', effective_layout_type),
             "service": "go-pdf",
-            "generated_by": user_identifier
+            "generated_by": user_identifier,
+            "skipped_paywalled": articles_data.get('total_skipped', 0)
         }
         
         # Include HTML path if it was kept
@@ -291,10 +300,7 @@ async def download_pdf(
         )
         
         if not articles_data or articles_data['total_articles'] == 0:
-            raise HTTPException(
-                status_code=404,
-                detail="No articles found for the specified issue and date range"
-            )
+            raise HTTPException(status_code=404, detail=_no_articles_detail(articles_data))
         
         issue_info = articles_data['issue']
         

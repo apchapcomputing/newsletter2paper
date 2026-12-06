@@ -8,6 +8,7 @@ import json
 import uuid
 import subprocess
 import logging
+import re
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 from datetime import datetime
@@ -15,6 +16,11 @@ from datetime import datetime
 from services.storage_service import StorageService
 
 logger = logging.getLogger(__name__)
+
+# What makepdf prints (cmd/makepdf/main.go) when every article it fetched was behind a paywall.
+PAYWALL_MARKER = "every article is behind a paywall"
+# What it prints once it has fetched the articles it could: "Successfully processed 3 articles ...".
+_PROCESSED_RE = re.compile(r"Successfully processed (\d+) articles")
 
 
 class GoPDFService:
@@ -263,10 +269,21 @@ class GoPDFService:
                 error_msg = f"Go CLI failed with exit code {cli_result.returncode}"
                 if cli_result.stderr:
                     error_msg += f": {cli_result.stderr}"
-                result['error'] = error_msg
+                if PAYWALL_MARKER in (cli_result.stderr or ''):
+                    # Every page turned out to be subscriber-only: say so instead of a generic failure.
+                    result['error'] = "No full articles available: every article was subscriber-only"
+                    result['paywalled'] = True
+                else:
+                    result['error'] = error_msg
                 logger.error(error_msg)
                 return result
             
+            # Articles the Go side could not fetch (paywalled pages among them) are not in the PDF,
+            # so report what was actually printed.
+            processed = _PROCESSED_RE.search(cli_result.stdout or '')
+            if processed and int(processed.group(1)) < len(articles):
+                result['articles_count'] = int(processed.group(1))
+
             # Check if PDF was created
             if not pdf_path.exists():
                 result['error'] = "PDF file was not created by Go service"

@@ -123,3 +123,50 @@ The system SHALL attach the per-publication `remove_images` flag to each fetched
 - GIVEN a publication linked to an issue with `remove_images: true`
 - WHEN articles are fetched for that issue
 - THEN each article from that publication has `remove_images: true` in its data
+
+---
+
+### Requirement: Paywalled Article Exclusion
+
+The system SHALL leave out of an issue any article its feed shows to be a truncated preview of a paid post, and SHALL report what it left out. Only a positive marker excludes an article; an item with no body, or a body that is not recognised, is kept.
+
+For Substack the marker is structural: the last block of the item's body is a paragraph containing nothing but a link to the item's own URL (the "Read more" tail). Words in the text ("paywall", "subscribe") do not count, because free posts use them and the label is localised.
+
+#### Scenario: Paid post in the feed is excluded and reported
+
+- GIVEN a feed item whose body ends with a paragraph holding only a link to the item's own URL
+- WHEN articles are fetched for an issue
+- THEN the item is not in `articles_by_publication` and does not count toward `total_articles`
+- AND it is listed in `skipped_by_publication[publication_id]` with its article fields and `reason: "paywalled"`
+- AND `total_skipped` counts it
+
+#### Scenario: Free post that mentions a paywall is kept
+
+- GIVEN a full-content item whose text contains "paywall", "subscribe" or "Read more" mid-text
+- WHEN articles are fetched
+- THEN the item is included
+
+#### Scenario: Paid posts do not use up the per-publication cap
+
+- GIVEN `max_articles_per_publication: 3` and a feed where four in-window items are paid and four are free
+- WHEN articles are fetched
+- THEN the first three free items in feed order are returned
+
+#### Scenario: No body, no verdict
+
+- GIVEN a feed item with no `content:encoded` (or Atom content), only a description
+- WHEN articles are fetched
+- THEN the item is not flagged
+
+#### Scenario: Skips outside the date window are not reported
+
+- GIVEN a paid item published before the start of the window
+- WHEN articles are fetched
+- THEN it is in neither `articles_by_publication` nor `skipped_by_publication`
+
+#### Scenario: Preview response reports skips
+
+- WHEN the client sends `POST /articles/fetch/{issue_id}` and posts were skipped
+- THEN `data` includes `skipped_by_publication` and `total_skipped`
+- AND `message` reads like "Fetched 4 articles from 2 publications (3 subscriber-only posts skipped)"
+

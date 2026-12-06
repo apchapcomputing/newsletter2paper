@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title><![CDATA[Example Letter]]></title>
+    <link>https://example.substack.com</link>
+    <item>
+      <title><![CDATA[Paid post]]></title>
+      <description><![CDATA[The first lines of a paid post&#8230;]]></description>
+      <link>https://example.substack.com/p/paid-post</link>
+      <dc:creator><![CDATA[Ada Writer]]></dc:creator>
+      <pubDate>Thu, 07 Aug 2025 14:41:57 GMT</pubDate>
+      <content:encoded><![CDATA[<p>The first lines of a paid post&#8230;</p><p><a href="https://example.substack.com/p/paid-post">Read more</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title><![CDATA[Free post about paywalls]]></title>
+      <description><![CDATA[Why we are lifting the paywall.]]></description>
+      <link>https://example.substack.com/p/free-post</link>
+      <dc:creator><![CDATA[Ada Writer]]></dc:creator>
+      <pubDate>Mon, 04 Aug 2025 09:00:00 GMT</pubDate>
+      <content:encoded><![CDATA[<p>We are bringing an old post out from behind the paywall. Read more below.</p><p><a href="https://example.substack.com/p/older">An older post</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title><![CDATA[Excerpt-only post]]></title>
+      <description><![CDATA[Only a description, no body.]]></description>
+      <link>https://example.substack.com/p/excerpt-only</link>
+      <dc:creator><![CDATA[Ada Writer]]></dc:creator>
+      <pubDate>Fri, 01 Aug 2025 09:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

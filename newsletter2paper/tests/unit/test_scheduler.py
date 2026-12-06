@@ -257,6 +257,14 @@ class TestScheduledRun:
         assert steps(svc) == ['open', 'finish']
         assert svc.store.finished[0][2] == {'status': 'skipped'}
 
+    async def test_every_page_paywalled_is_skipped_not_retried_as_a_failure(self, svc):
+        svc.generate.return_value = {'success': False, 'paywalled': True,
+                                     'error': 'No full articles available: every article was subscriber-only'}
+        res = await svc._process_issue(CLAIM)
+        assert res == {'success': True, 'error': None}
+        assert steps(svc) == ['open', 'finish']
+        assert svc.store.finished[0][2] == {'status': 'skipped'}
+
     @pytest.mark.parametrize('email', [None, '', '   '])
     async def test_no_recipient_is_a_permanent_config_failure_before_rendering(self, svc, email):
         svc._issue = issue(target_email=email)
