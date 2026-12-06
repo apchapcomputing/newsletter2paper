@@ -321,8 +321,11 @@ func sourceLine(a *art.Article, size string) string {
 		return ""
 	}
 	target := strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(u.String())
-	return fmt.Sprintf("#v(0.4em)\n#text(size: %s, fill: gray)[Read the original at #link(\"%s\")[%s]]\n\n",
-		size, target, escapeTypstContent(u.Hostname()))
+	// The host goes in as a string literal, not markup: Typst would turn "--" in an IDN host
+	// like xn--bcher-kva.example into an en dash.
+	host := strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(u.Hostname())
+	return fmt.Sprintf("#v(0.4em)\n#text(size: %s, fill: gray)[Read the original at #link(\"%s\")[#\"%s\"]]\n\n",
+		size, target, host)
 }
 
 // colophon closes every PDF with who wrote it and what it is for.

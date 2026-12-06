@@ -135,7 +135,7 @@ func TestAssembleTypst_RemoveImagesAppliesPerArticle(t *testing.T) {
 
 func TestSourceLine_LinksBackToTheOriginalOnlyForHTTPLinks(t *testing.T) {
 	good := sourceLine(&art.Article{Link: "https://example.substack.com/p/a-post?utm=1"}, "8pt")
-	if !strings.Contains(good, `#link("https://example.substack.com/p/a-post?utm=1")[example.substack.com]`) {
+	if !strings.Contains(good, `#link("https://example.substack.com/p/a-post?utm=1")[#"example.substack.com"]`) {
 		t.Errorf("link back missing or wrong:\n%s", good)
 	}
 	for _, link := range []string{"", "   ", "javascript:alert(1)", "ftp://example.com/x", "not a url", "https:///nohost"} {
@@ -177,5 +177,12 @@ func TestAssembleTypst_CreditsTheSourceAfterEachArticleAndClosesWithAColophon(t 
 				t.Errorf("document should end with the colophon:\n...%s", doc[len(doc)-200:])
 			}
 		})
+	}
+}
+
+func TestSourceLine_ShowsAnIDNHostVerbatimNotAsTypstMarkup(t *testing.T) {
+	got := sourceLine(&art.Article{Link: "https://xn--bcher-kva.example/p/x"}, "8pt")
+	if !strings.Contains(got, `[#"xn--bcher-kva.example"]`) {
+		t.Errorf("host should be a Typst string literal so -- stays two hyphens:\n%s", got)
 	}
 }

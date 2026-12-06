@@ -199,15 +199,16 @@ The system SHALL delete generated PDFs from storage once their signed links have
 
 #### Scenario: Daily cleanup
 
-- GIVEN the API process is running with `PDF_RETENTION_DAYS` unset or greater than 0
+- GIVEN the API process is running with `PDF_RETENTION_DAYS` unset or greater than 0 (its own scheduler, independent of delivery)
 - WHEN 03:30 UTC arrives
 - THEN stored PDFs older than `PDF_RETENTION_DAYS` (default 30) are deleted
 - AND objects whose age cannot be determined, and folders, are never deleted
 - AND a failure is logged and reported to error tracking without affecting delivery
+- AND a `PDF_RETENTION_DAYS` that is not a number falls back to 30, and one below 30 logs a warning (emailed links would stop working early)
 
 #### Scenario: Manual cleanup
 
-- WHEN an operator runs `newsletter2paper cleanup-old-pdfs --days N [--dry-run]`
+- WHEN an operator runs `python -m cli.commands cleanup-old-pdfs --days N [--dry-run]` (from `newsletter2paper/`)
 - THEN PDFs older than N days are deleted, or only listed with `--dry-run`
 - AND N below 1 is refused
 

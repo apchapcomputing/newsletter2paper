@@ -146,11 +146,14 @@ def cleanup_guest_newspapers(days, dry_run, verbose):
 
 
 @cli.command()
-@click.option('--days', type=int, default=30, help='Delete stored PDFs older than this many days (default: 30)')
+@click.option('--days', type=int, default=None, help='Delete stored PDFs older than this many days (default: PDF_RETENTION_DAYS, else 30)')
 @click.option('--dry-run', is_flag=True, help='List what would be deleted without deleting')
 def cleanup_old_pdfs(days, dry_run):
     """Delete generated PDFs from storage once their signed links have expired"""
     from services.storage_service import StorageService
+    from services.retention import retention_days
+    if days is None:
+        days = retention_days() or 30
     try:
         result = StorageService().delete_older_than(days, dry_run=dry_run)
     except Exception as e:

@@ -31,9 +31,24 @@ async def lifespan(app: FastAPI):
             logging.critical(f"Scheduler NOT running; scheduled delivery is disabled: {e}", exc_info=True)
             analytics.capture_exception(e, properties={'stage': 'scheduler_start'})
 
+        # PDF retention has its own scheduler: it must run even when delivery is down.
+        app.state.retention = None
+        try:
+            from services import retention
+            app.state.retention = retention.start()
+        except Exception as e:
+            import logging
+            logging.exception(f"PDF retention cleanup NOT running: {e}")
+
         yield
 
     finally:
+        try:
+            if getattr(app.state, 'retention', None):
+                app.state.retention.shutdown(wait=False)
+        except Exception:
+            import logging
+            logging.exception("Error shutting down PDF retention cleanup during lifespan")
         try:
             sched = getattr(app.state, 'scheduler', None)
             if sched:

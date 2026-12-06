@@ -207,10 +207,14 @@ class StorageService:
 
         deleted = 0
         if expired and not dry_run:
-            for i in range(0, len(expired), _REMOVE_BATCH):
-                batch = expired[i:i + _REMOVE_BATCH]
-                bucket.remove(batch)
-                deleted += len(batch)
+            try:
+                for i in range(0, len(expired), _REMOVE_BATCH):
+                    batch = expired[i:i + _REMOVE_BATCH]
+                    bucket.remove(batch)
+                    deleted += len(batch)
+            except Exception:
+                logger.error(f"PDF retention: failed after deleting {deleted} of {len(expired)} expired files")
+                raise
         logger.info(f"PDF retention: {len(expired)} older than {days} days in '{bucket_name}'"
                     f"{' (dry run)' if dry_run else f', deleted {deleted}'}")
         return {"expired": expired, "deleted": deleted, "dry_run": dry_run, "cutoff": cutoff.isoformat()}

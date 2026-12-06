@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from services import scheduler as scheduler_module
+from services import retention
 from services.storage_service import StorageService, _object_time
 
 NOW = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
@@ -83,13 +83,78 @@ def test_a_retention_below_one_day_is_refused():
     bucket.remove.assert_not_called()
 
 
-def test_the_scheduler_job_uses_the_configured_retention_and_never_raises(monkeypatch):
-    s = scheduler_module.SchedulerService.__new__(scheduler_module.SchedulerService)
-    s.pdf_service = MagicMock()
-    monkeypatch.setattr(scheduler_module, "PDF_RETENTION_DAYS", 14)
+def test_a_failed_batch_is_logged_with_progress_and_raised():
+    first = [obj(f"a{i}.pdf", 40) for i in range(100)]
+    second = [obj("b.pdf", 40)]
+    svc, bucket = service_with([first, second])
+    bucket.remove.side_effect = [None, RuntimeError("storage down")]
 
-    s._job_purge_expired_pdfs()
-    s.pdf_service.storage_service.delete_older_than.assert_called_once_with(14)
+    with pytest.raises(RuntimeError):
+        svc.delete_older_than(30, now=NOW)
+    assert bucket.remove.call_count == 2
 
-    s.pdf_service.storage_service.delete_older_than.side_effect = RuntimeError("storage down")
-    s._job_purge_expired_pdfs()  # logged, not raised
+
+class TestRetentionDays:
+    def test_default_is_thirty(self, monkeypatch):
+        monkeypatch.delenv("PDF_RETENTION_DAYS", raising=False)
+        assert retention.retention_days() == 30
+
+    @pytest.mark.parametrize("raw, expected", [("14", 14), ("90", 90), ("0", 0), ("-5", 0), ("30d", 30), ("  ", 30)])
+    def test_parsing_is_forgiving(self, monkeypatch, raw, expected):
+        monkeypatch.setenv("PDF_RETENTION_DAYS", raw)
+        assert retention.retention_days() == expected
+
+    def test_below_the_link_lifetime_warns(self, monkeypatch, caplog):
+        monkeypatch.setenv("PDF_RETENTION_DAYS", "7")
+        with caplog.at_level("WARNING"):
+            assert retention.retention_days() == 7
+        assert "stop working early" in caplog.text
+
+
+class TestPurgeJob:
+    def test_uses_the_configured_retention(self, monkeypatch):
+        monkeypatch.setenv("PDF_RETENTION_DAYS", "14")
+        storage = MagicMock()
+        monkeypatch.setattr("services.storage_service.StorageService", lambda: storage)
+
+        retention.purge_expired_pdfs()
+
+        storage.delete_older_than.assert_called_once_with(14)
+
+    def test_never_raises_and_reports_the_failure(self, monkeypatch):
+        reported = []
+        storage = MagicMock()
+        storage.delete_older_than.side_effect = RuntimeError("storage down")
+        monkeypatch.setattr("services.storage_service.StorageService", lambda: storage)
+        monkeypatch.setattr(retention.analytics, "capture_exception", lambda e, *a, **k: reported.append(e))
+
+        retention.purge_expired_pdfs()  # logged, not raised
+
+        assert len(reported) == 1
+
+    def test_does_nothing_when_switched_off(self, monkeypatch):
+        monkeypatch.setenv("PDF_RETENTION_DAYS", "0")
+        storage = MagicMock()
+        monkeypatch.setattr("services.storage_service.StorageService", lambda: storage)
+
+        retention.purge_expired_pdfs()
+
+        storage.delete_older_than.assert_not_called()
+
+
+class TestStart:
+    def test_schedules_one_daily_job_in_utc_and_returns_the_scheduler(self, monkeypatch):
+        monkeypatch.delenv("PDF_RETENTION_DAYS", raising=False)
+        scheduler = retention.start()
+        try:
+            (job,) = scheduler.get_jobs()
+            assert job.id == "purge_expired_pdfs"
+            assert str(job.trigger.timezone) == "UTC"
+            fields = {f.name: str(f) for f in job.trigger.fields}
+            assert (fields["hour"], fields["minute"]) == ("3", "30")
+        finally:
+            scheduler.shutdown(wait=False)
+
+    def test_returns_none_when_switched_off(self, monkeypatch):
+        monkeypatch.setenv("PDF_RETENTION_DAYS", "0")
+        assert retention.start() is None
