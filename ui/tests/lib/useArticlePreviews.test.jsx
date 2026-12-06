@@ -79,4 +79,19 @@ describe('useArticlePreviews', () => {
         await act(() => oldFetchFor(UUID_B, { force: true }))
         expect(mocks.apiFetch.mock.calls[0][0]).toContain('/api/articles/preview/issue-9')
     })
+
+    it('keeps the skipped subscriber-only posts and does not retry an answer that has them', async () => {
+        mocks.config = { articleWindow: 'weekly', frequency: 'weekly', dateFrom: '', dateTo: '', currentIssueId: 'issue-1' }
+        const skipped = [{ id: 's1', title: 'Paid piece', content_url: 'https://x/s1' }]
+        mocks.apiFetch.mockResolvedValue({
+            ok: true,
+            json: async () => ({ success: true, data: { articles_by_publication: { [UUID_A]: [] }, skipped_by_publication: { [UUID_A]: skipped } } }),
+        })
+        const { result } = renderHook(() => useArticlePreviews())
+        await waitFor(() => expect(result.current.previewFor(UUID_A).status).toBe('loaded'))
+
+        expect(result.current.previewFor(UUID_A).skipped).toEqual(skipped)
+        await new Promise((r) => setTimeout(r, 700)) // longer than the first retry delay
+        expect(mocks.apiFetch).toHaveBeenCalledTimes(1)
+    })
 })

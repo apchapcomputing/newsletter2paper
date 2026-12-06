@@ -70,4 +70,26 @@ describe('publication rows', () => {
         expect(mocks.toggleRemoveImages).toHaveBeenCalledTimes(1)
         expect(mocks.toggleRemoveImages).toHaveBeenCalledWith('b')
     })
+
+    it('mentions subscriber-only posts that were left out, next to the count', () => {
+        const skipped = [{ id: 's1', title: 'Paid piece', content_url: 'https://x/s1' }]
+        renderRows({ p2: { status: 'loaded', articles: [article('a1')], skipped, error: '' } })
+        expect(screen.getByText('1 subscriber-only post skipped')).toBeInTheDocument()
+        expect(screen.getByRole('button', { name: /Show 1 article from Kyla/ })).toBeInTheDocument()
+    })
+
+    it('says "No full articles" instead of "No articles" when only paid posts were found', () => {
+        const skipped = [{ id: 's1', title: 'A' }, { id: 's2', title: 'B' }]
+        renderRows({ p1: { status: 'loaded', articles: [], skipped, error: '' } })
+        expect(screen.getByText(/^No full articles in the last week/)).toBeInTheDocument()
+        expect(screen.getByText('2 subscriber-only posts skipped')).toBeInTheDocument()
+    })
+
+    it('lists the skipped titles, linked, when the row is expanded', () => {
+        const skipped = [{ id: 's1', title: 'Paid piece', content_url: 'https://x/s1' }]
+        renderRows({ p2: { status: 'loaded', articles: [article('a1')], skipped, error: '' } })
+        fireEvent.click(screen.getByRole('button', { name: /Show 1 article from Kyla/ }))
+        expect(screen.getByText('Subscriber-only, left out:')).toBeInTheDocument()
+        expect(screen.getByRole('link', { name: 'Paid piece' })).toHaveAttribute('href', 'https://x/s1')
+    })
 })

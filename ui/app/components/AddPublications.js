@@ -133,6 +133,7 @@ const AddPublications = forwardRef(({ onOpenSearch, onSaveIssue, isPopulatingPub
                                     <ArticlePreviewList
                                         publication={publication}
                                         articles={pubState.articles}
+                                        skipped={pubState.skipped}
                                         status={pubState.status}
                                         error={pubState.error}
                                         onRetry={() => previews.retry(publication.id)}
@@ -175,7 +176,7 @@ const AddPublications = forwardRef(({ onOpenSearch, onSaveIssue, isPopulatingPub
                                     </button>
                                     </div>
 
-                                    <ArticleList publication={publication} articles={pubState.articles} expanded={isOpen} />
+                                    <ArticleList publication={publication} articles={pubState.articles} skipped={pubState.skipped} expanded={isOpen} />
                                 </div>
                             )
                         })}
