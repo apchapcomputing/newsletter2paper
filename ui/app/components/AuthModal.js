@@ -12,7 +12,8 @@ import {
     IconButton,
     Divider,
     Alert,
-    CircularProgress
+    CircularProgress,
+    Link as MuiLink
 } from '@mui/material'
 import { Close as CloseIcon } from '@mui/icons-material'
 import { useAuth } from '../../contexts/useAuth'
@@ -213,6 +214,13 @@ export default function AuthModal({ open, onClose, trigger }) {
                     </Button> */}
 
                 </Box>
+
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
+                    By continuing you agree to the{' '}
+                    <MuiLink href="/terms" target="_blank" rel="noopener">Terms of Service</MuiLink>
+                    {' '}and the{' '}
+                    <MuiLink href="/privacy" target="_blank" rel="noopener">Privacy Policy</MuiLink>.
+                </Typography>
             </DialogContent>
         </Dialog>
     )
