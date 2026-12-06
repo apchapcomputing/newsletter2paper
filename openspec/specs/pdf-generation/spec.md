@@ -44,6 +44,13 @@ and uploading the result to Supabase Storage.
 - WHEN the PDF maker fetches it
 - THEN the fetch fails with `ErrPaywalled`, the article is left out of the PDF, and the error is logged with the others
 
+#### Scenario: Every fetched page is paywalled
+
+- GIVEN every article the PDF maker fetched failed with `ErrPaywalled`
+- WHEN generation runs
+- THEN the PDF maker exits with "every article is behind a paywall; cannot generate PDF"
+- AND the API reports "No full articles available: every article was subscriber-only" instead of a generic failure
+
 ---
 
 ### Requirement: Layout Selection

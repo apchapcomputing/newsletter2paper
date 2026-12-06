@@ -16,6 +16,9 @@ from services.storage_service import StorageService
 
 logger = logging.getLogger(__name__)
 
+# What makepdf prints (cmd/makepdf/main.go) when every article it fetched was behind a paywall.
+PAYWALL_MARKER = "every article is behind a paywall"
+
 
 class GoPDFService:
     """PDF Service that calls the Go CLI for PDF generation"""
@@ -263,7 +266,11 @@ class GoPDFService:
                 error_msg = f"Go CLI failed with exit code {cli_result.returncode}"
                 if cli_result.stderr:
                     error_msg += f": {cli_result.stderr}"
-                result['error'] = error_msg
+                if PAYWALL_MARKER in (cli_result.stderr or ''):
+                    # Every page turned out to be subscriber-only: say so instead of a generic failure.
+                    result['error'] = "No full articles available: every article was subscriber-only"
+                else:
+                    result['error'] = error_msg
                 logger.error(error_msg)
                 return result
             

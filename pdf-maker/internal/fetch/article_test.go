@@ -3,6 +3,7 @@ package fetch
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -306,5 +307,20 @@ func TestFetchArticle_FreePageMentioningPaywallIsKept(t *testing.T) {
 	}
 	if !strings.Contains(a.Content, "lifting the paywall") {
 		t.Errorf("content = %q", a.Content)
+	}
+}
+
+func TestAllPaywalled(t *testing.T) {
+	paid := fmt.Errorf("https://x/p/a: %w", ErrPaywalled)
+	other := errors.New("unexpected status 404")
+
+	if !AllPaywalled([]error{paid, paid}) {
+		t.Error("only paywalled errors: want true")
+	}
+	if AllPaywalled([]error{paid, other}) {
+		t.Error("a different failure among them: want false")
+	}
+	if AllPaywalled(nil) || AllPaywalled([]error{}) {
+		t.Error("no errors at all is not a paywall: want false")
 	}
 }

@@ -148,6 +148,16 @@ class TestGeneratePdf:
         assert "exit code 2" in result["error"] and "typst: boom" in result["error"]
         svc.storage.upload_pdf.assert_not_called()
 
+    async def test_every_article_paywalled_is_reported_as_such_not_as_a_generic_failure(self, svc):
+        runner, _ = fake_go(returncode=1, stderr="2026/12/06 makepdf: every article is behind a paywall; cannot generate PDF",
+                            write_pdf=False)
+
+        result = await self.generate(svc, runner)
+
+        assert not result["success"]
+        assert result["error"] == "No full articles available: every article was subscriber-only"
+        svc.storage.upload_pdf.assert_not_called()
+
     async def test_exit_zero_without_a_pdf_is_still_a_failure(self, svc):
         runner, _ = fake_go(write_pdf=False)
         result = await self.generate(svc, runner)

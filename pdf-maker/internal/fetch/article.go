@@ -25,6 +25,20 @@ import (
 // body we could extract is only a preview.
 var ErrPaywalled = errors.New("article is paywalled")
 
+// AllPaywalled reports whether there are errors and every one of them is ErrPaywalled, so a run
+// that produced no articles can say why instead of failing generically.
+func AllPaywalled(errs []error) bool {
+	if len(errs) == 0 {
+		return false
+	}
+	for _, e := range errs {
+		if !errors.Is(e, ErrPaywalled) {
+			return false
+		}
+	}
+	return true
+}
+
 // FetchAndSaveArticle downloads the HTML for the given article URL and saves it to disk.
 // It returns the absolute path to the saved file.
 // Behavior:
