@@ -1,0 +1,1053 @@
+INFO     services.storage_service:storage_service.py:48 Initializing Supabase client with key prefix: short_key
+INFO     services.email_service:email_service.py:297 Email sent to reader@example.com (Resend id: abc-123)
+INFO     services.email_service:email_service.py:297 Email sent to reader@example.com (Resend id: x)
+INFO     services.email_service:email_service.py:297 Email sent to reader@example.com (Resend id: x)
+INFO     services.email_service:email_service.py:297 Email sent to reader@example.com (Resend id: x)
+INFO     services.email_service:email_service.py:297 Email sent to reader@example.com (Resend id: x)
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: unexpected error sending via Resend (rate limited) (transient)
+INFO     services.storage_service:storage_service.py:48 Initializing Supabase client with key prefix: short_key
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/11111111-2222-4333-8444-555555555555 "HTTP/1.1 200 OK"
+INFO     services.storage_service:storage_service.py:48 Initializing Supabase client with key prefix: short_key
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/11111111-2222-4333-8444-555555555555 "HTTP/1.1 200 OK"
+INFO     services.storage_service:storage_service.py:48 Initializing Supabase client with key prefix: short_key
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/11111111-2222-4333-8444-555555555555 "HTTP/1.1 200 OK"
+INFO     services.storage_service:storage_service.py:48 Initializing Supabase client with key prefix: short_key
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  root:pdf.py:236 Email delivery failed for issue 11111111-2222-4333-8444-555555555555: email: Resend rejected the message (422: Invalid `to` field.)
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/11111111-2222-4333-8444-555555555555 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+ERROR    root:rss_service.py:604 Error processing RSS feed https://example.substack.com/feed: Failed to fetch RSS feed: HTTP 404
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     root:rss_service.py:795 Processing 2 feeds
+INFO     root:rss_service.py:799 [1/2] Processing: https://example.com/good-feed
+INFO     root:rss_service.py:821   ✅ Added 0 articles
+INFO     root:rss_service.py:799 [2/2] Processing: https://example.com/bad-feed
+ERROR    root:rss_service.py:826   ❌ Failed: Feed error
+INFO     root:rss_service.py:839 📊 Summary:
+INFO     root:rss_service.py:840   - Total articles: 0
+INFO     root:rss_service.py:841   - Successful feeds: 1
+INFO     root:rss_service.py:842   - Failed feeds: 1
+INFO     root:rss_service.py:844   - Failed URLs:
+INFO     root:rss_service.py:846     • https://example.com/bad-feed: Feed error
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     root:rss_service.py:754 Found 0 recent articles for Test Publication
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+ERROR    root:rss_service.py:774 Error fetching articles for issue non-existent-issue: Issue not found: non-existent-issue
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     root:rss_service.py:754 Found 1 recent articles for Test Publication
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:base_events.py:677 Close <_UnixSelectorEventLoop running=False closed=False debug=True>
+ERROR    services.analytics_service:analytics_service.py:89 Could not send analytics event delivery_sent
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/services/analytics_service.py", line 87, in capture
+    client.capture(event, distinct_id=str(distinct_id), properties=_clean(properties))
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    raise effect
+RuntimeError: posthog down
+ERROR    services.analytics_service:analytics_service.py:102 Could not send exception to PostHog
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/services/analytics_service.py", line 100, in capture_exception
+    client.capture_exception(exc, distinct_id=distinct_id or None, properties=_clean(properties))
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    raise effect
+RuntimeError: posthog down
+ERROR    services.analytics_service:analytics_service.py:122 Could not flush PostHog events
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/services/analytics_service.py", line 120, in shutdown
+    _client.shutdown()
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    raise effect
+RuntimeError: posthog down
+WARNING  posthog:client.py:1918 [PostHog] Multiple active PostHog clients detected for the same project API key and host. Reuse one Posthog instance per app or process when possible to avoid competing background queues and missed shutdown flushes. Multiple clients are supported when intentional.
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/dee64921-d4ba-4f31-9204-6a169b7099e1 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/6709f9e7-d6df-4ecc-ae59-947ffef77861?publication_id=pub-9&start_date=2026-03-01&end_date=2026-03-07 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/99187fba-a99b-4d6c-9d8e-f2fb8c100f50?start_date=2026-03-07&end_date=2026-03-01 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/153b4713-6bae-4f79-a86f-f7da750f0836?start_date=soon "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/not-a-uuid "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/ebe93631-2ea0-441a-ae2e-4ae4ce2393a9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/70eb81f1-c8e2-4dce-9e74-78381fcb58c0 "HTTP/1.1 500 Internal Server Error"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/articles/issue/92001a45-0965-40f6-ab30-9f418fae396b/summary "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/articles/issue/1879b888-c652-4492-a7c5-4326ba98fc1a/summary?days_back=3 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/d/18935509-4ee1-474f-a3aa-c9be880dfbdc "HTTP/1.1 302 Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/d/18935509-4ee1-474f-a3aa-c9be880dfbdc "HTTP/1.1 302 Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/d/18935509-4ee1-474f-a3aa-c9be880dfbdc "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/d/not-a-uuid "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/d/18935509-4ee1-474f-a3aa-c9be880dfbdc "HTTP/1.1 503 Service Unavailable"
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 200 OK"
+INFO     services.email_service:email_service.py:297 Email sent to reader@example.com (Resend id: msg-123)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 422 Unprocessable Entity"
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: Resend rejected the message (422: Invalid `to` field.) (permanent)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 403 Forbidden"
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: Resend rejected the message (403: The example.com domain is not verified.) (permanent)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 401 Unauthorized"
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: config: Resend rejected the API key (Missing API key in the authorization header.) (permanent)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 429 Too Many Requests"
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: Resend rate limit reached (Too many requests.) (transient)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 429 Too Many Requests"
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: Resend rate limit reached (You have reached your daily email sending quota.) (transient)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 500 Internal Server Error"
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: Resend is unavailable (500: Something went wrong.) (transient)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 503 Service Unavailable"
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: Resend is unavailable (503: Down for maintenance.) (transient)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 409 Conflict"
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: Resend is still processing an identical request (transient)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 409 Conflict"
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: Resend rejected the message (409: Key reused with a different payload.) (permanent)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 403 Forbidden"
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: config: Resend rejected the API key (API key is invalid) (permanent)
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: could not reach Resend (Request failed: ReadTimeout: timed out) (transient)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 500 Internal Server Error"
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: Resend is unavailable (500: boom) (transient)
+ERROR    services.email_service:email_service.py:294 Failed to send email to reader@example.com: email: could not reach Resend (Request failed: ConnectError: connection refused) (transient)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 200 OK"
+INFO     services.email_service:email_service.py:297 Email sent to reader@example.com (Resend id: m)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 200 OK"
+INFO     services.email_service:email_service.py:297 Email sent to reader@example.com (Resend id: m)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 200 OK"
+INFO     services.email_service:email_service.py:297 Email sent to reader@example.com (Resend id: m)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     root:rss_service.py:754 Found 2 recent articles for Pub p1
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     root:rss_service.py:754 Found 2 recent articles for Pub p1
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+ERROR    root:rss_service.py:774 Error fetching articles for issue issue-1: start_date (2026-03-07T00:00:00+00:00) must be before end_date (2026-03-01T00:00:00+00:00)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+ERROR    root:rss_service.py:774 Error fetching articles for issue issue-1: start_date (2026-03-07T00:00:00+00:00) must be before end_date (2026-03-01T00:00:00+00:00)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     root:rss_service.py:754 Found 3 recent articles for Pub p1
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     root:rss_service.py:754 Found 1 recent articles for Pub p1
+INFO     root:rss_service.py:754 Found 1 recent articles for Pub p2
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+ERROR    root:rss_service.py:757 Error fetching articles for publication Pub p1: feed host down
+INFO     root:rss_service.py:754 Found 1 recent articles for Pub p2
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  root:rss_service.py:720 No RSS URL for publication Pub p1
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     root:rss_service.py:754 Found 1 recent articles for Pub p1
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     root:rss_service.py:754 Found 0 recent articles for Pub p1
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+ERROR    root:rss_service.py:774 Error fetching articles for issue missing: Issue not found: missing
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json in.json --output out.pdf --cleanup-images=false
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: docker exec --user root pdf-maker-test /app/makepdf --articles-json in.json --output out.pdf --cleanup-images=false
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json in.json --output out.pdf --cleanup-images=false
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json in.json --output out.pdf --cleanup-images=false --remove-images
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json in.json --output out.pdf --cleanup-images=false
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json in.json --output out.pdf --cleanup-images=false --keep-html
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json in.json --output out.pdf --cleanup-images=false
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json a --output b --cleanup-images=false
+ERROR    services.go_pdf_service:go_pdf_service.py:174 Go CLI execution timed out after 7s
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json a --output b --cleanup-images=false
+ERROR    services.go_pdf_service:go_pdf_service.py:177 Go CLI binary not found: makepdf
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.go_pdf_service:go_pdf_service.py:233 Generating PDF for issue issue-1 with 1 articles
+DEBUG    services.go_pdf_service:go_pdf_service.py:251 Writing article data to: /tmp/pytest-of-apchap/pytest-8/test_success_uploads_pdf_bytes0/articles_efb93a8e.json
+INFO     services.go_pdf_service:go_pdf_service.py:256 Calling Go PDF generator...
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json /tmp/pytest-of-apchap/pytest-8/test_success_uploads_pdf_bytes0/articles_efb93a8e.json --output /tmp/pytest-of-apchap/pytest-8/test_success_uploads_pdf_bytes0/output_efb93a8e.pdf --cleanup-images=false
+INFO     services.go_pdf_service:go_pdf_service.py:277 Reading generated PDF: /tmp/pytest-of-apchap/pytest-8/test_success_uploads_pdf_bytes0/output_efb93a8e.pdf
+INFO     services.go_pdf_service:go_pdf_service.py:281 PDF size: 13 bytes
+INFO     services.go_pdf_service:go_pdf_service.py:292 Uploading PDF to Supabase...
+INFO     services.go_pdf_service:go_pdf_service.py:306 PDF uploaded successfully: https://storage/signed.pdf
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_success_uploads_pdf_bytes0/articles_efb93a8e.json
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_success_uploads_pdf_bytes0/output_efb93a8e.pdf
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.go_pdf_service:go_pdf_service.py:233 Generating PDF for issue i with 1 articles
+DEBUG    services.go_pdf_service:go_pdf_service.py:251 Writing article data to: /tmp/pytest-of-apchap/pytest-8/test_default_filename_is_sanit0/articles_d474f293.json
+INFO     services.go_pdf_service:go_pdf_service.py:256 Calling Go PDF generator...
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json /tmp/pytest-of-apchap/pytest-8/test_default_filename_is_sanit0/articles_d474f293.json --output /tmp/pytest-of-apchap/pytest-8/test_default_filename_is_sanit0/output_d474f293.pdf --cleanup-images=false
+INFO     services.go_pdf_service:go_pdf_service.py:277 Reading generated PDF: /tmp/pytest-of-apchap/pytest-8/test_default_filename_is_sanit0/output_d474f293.pdf
+INFO     services.go_pdf_service:go_pdf_service.py:281 PDF size: 13 bytes
+INFO     services.go_pdf_service:go_pdf_service.py:292 Uploading PDF to Supabase...
+INFO     services.go_pdf_service:go_pdf_service.py:306 PDF uploaded successfully: https://storage/signed.pdf
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_default_filename_is_sanit0/articles_d474f293.json
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_default_filename_is_sanit0/output_d474f293.pdf
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.go_pdf_service:go_pdf_service.py:233 Generating PDF for issue issue-1 with 1 articles
+DEBUG    services.go_pdf_service:go_pdf_service.py:251 Writing article data to: /tmp/pytest-of-apchap/pytest-8/test_nonzero_exit_reports_stde0/articles_a3462630.json
+INFO     services.go_pdf_service:go_pdf_service.py:256 Calling Go PDF generator...
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json /tmp/pytest-of-apchap/pytest-8/test_nonzero_exit_reports_stde0/articles_a3462630.json --output /tmp/pytest-of-apchap/pytest-8/test_nonzero_exit_reports_stde0/output_a3462630.pdf --cleanup-images=false
+WARNING  services.go_pdf_service:go_pdf_service.py:169 Go CLI stderr:
+typst: boom
+ERROR    services.go_pdf_service:go_pdf_service.py:267 Go CLI failed with exit code 2: typst: boom
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_nonzero_exit_reports_stde0/articles_a3462630.json
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.go_pdf_service:go_pdf_service.py:233 Generating PDF for issue issue-1 with 1 articles
+DEBUG    services.go_pdf_service:go_pdf_service.py:251 Writing article data to: /tmp/pytest-of-apchap/pytest-8/test_exit_zero_without_a_pdf_i0/articles_0ab8b052.json
+INFO     services.go_pdf_service:go_pdf_service.py:256 Calling Go PDF generator...
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json /tmp/pytest-of-apchap/pytest-8/test_exit_zero_without_a_pdf_i0/articles_0ab8b052.json --output /tmp/pytest-of-apchap/pytest-8/test_exit_zero_without_a_pdf_i0/output_0ab8b052.pdf --cleanup-images=false
+ERROR    services.go_pdf_service:go_pdf_service.py:273 PDF file was not created by Go service
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_exit_zero_without_a_pdf_i0/articles_0ab8b052.json
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.go_pdf_service:go_pdf_service.py:233 Generating PDF for issue issue-1 with 1 articles
+DEBUG    services.go_pdf_service:go_pdf_service.py:251 Writing article data to: /tmp/pytest-of-apchap/pytest-8/test_upload_failure_is_reporte0/articles_4ef286f3.json
+INFO     services.go_pdf_service:go_pdf_service.py:256 Calling Go PDF generator...
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json /tmp/pytest-of-apchap/pytest-8/test_upload_failure_is_reporte0/articles_4ef286f3.json --output /tmp/pytest-of-apchap/pytest-8/test_upload_failure_is_reporte0/output_4ef286f3.pdf --cleanup-images=false
+INFO     services.go_pdf_service:go_pdf_service.py:277 Reading generated PDF: /tmp/pytest-of-apchap/pytest-8/test_upload_failure_is_reporte0/output_4ef286f3.pdf
+INFO     services.go_pdf_service:go_pdf_service.py:281 PDF size: 13 bytes
+INFO     services.go_pdf_service:go_pdf_service.py:292 Uploading PDF to Supabase...
+ERROR    services.go_pdf_service:go_pdf_service.py:313 Error generating PDF: bucket down
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/services/go_pdf_service.py", line 293, in generate_pdf_from_issue
+    supabase_url = self.storage_service.upload_pdf(pdf_bytes, output_filename)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    raise effect
+RuntimeError: bucket down
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_upload_failure_is_reporte0/articles_4ef286f3.json
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_upload_failure_is_reporte0/output_4ef286f3.pdf
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.go_pdf_service:go_pdf_service.py:233 Generating PDF for issue i with 1 articles
+DEBUG    services.go_pdf_service:go_pdf_service.py:251 Writing article data to: /tmp/pytest-of-apchap/pytest-8/test_timeout_is_reported0/articles_34a903a4.json
+INFO     services.go_pdf_service:go_pdf_service.py:256 Calling Go PDF generator...
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json /tmp/pytest-of-apchap/pytest-8/test_timeout_is_reported0/articles_34a903a4.json --output /tmp/pytest-of-apchap/pytest-8/test_timeout_is_reported0/output_34a903a4.pdf --cleanup-images=false
+ERROR    services.go_pdf_service:go_pdf_service.py:174 Go CLI execution timed out after 1s
+ERROR    services.go_pdf_service:go_pdf_service.py:310 Timeout error: PDF generation timed out after 1 seconds
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_timeout_is_reported0/articles_34a903a4.json
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.go_pdf_service:go_pdf_service.py:233 Generating PDF for issue issue-1 with 1 articles
+DEBUG    services.go_pdf_service:go_pdf_service.py:251 Writing article data to: /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem0/articles_b37d7ec0.json
+INFO     services.go_pdf_service:go_pdf_service.py:256 Calling Go PDF generator...
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem0/articles_b37d7ec0.json --output /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem0/output_b37d7ec0.pdf --cleanup-images=false
+INFO     services.go_pdf_service:go_pdf_service.py:277 Reading generated PDF: /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem0/output_b37d7ec0.pdf
+INFO     services.go_pdf_service:go_pdf_service.py:281 PDF size: 13 bytes
+INFO     services.go_pdf_service:go_pdf_service.py:292 Uploading PDF to Supabase...
+INFO     services.go_pdf_service:go_pdf_service.py:306 PDF uploaded successfully: https://storage/signed.pdf
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem0/articles_b37d7ec0.json
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem0/output_b37d7ec0.pdf
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.go_pdf_service:go_pdf_service.py:233 Generating PDF for issue issue-1 with 1 articles
+DEBUG    services.go_pdf_service:go_pdf_service.py:251 Writing article data to: /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem1/articles_3bde5608.json
+INFO     services.go_pdf_service:go_pdf_service.py:256 Calling Go PDF generator...
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem1/articles_3bde5608.json --output /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem1/output_3bde5608.pdf --cleanup-images=false
+ERROR    services.go_pdf_service:go_pdf_service.py:267 Go CLI failed with exit code 1
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem1/articles_3bde5608.json
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem1/output_3bde5608.pdf
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.go_pdf_service:go_pdf_service.py:233 Generating PDF for issue issue-1 with 1 articles
+DEBUG    services.go_pdf_service:go_pdf_service.py:251 Writing article data to: /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem2/articles_4984fbb7.json
+INFO     services.go_pdf_service:go_pdf_service.py:256 Calling Go PDF generator...
+INFO     services.go_pdf_service:go_pdf_service.py:154 Executing Go CLI: /app/makepdf --articles-json /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem2/articles_4984fbb7.json --output /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem2/output_4984fbb7.pdf --cleanup-images=false
+INFO     services.go_pdf_service:go_pdf_service.py:277 Reading generated PDF: /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem2/output_4984fbb7.pdf
+INFO     services.go_pdf_service:go_pdf_service.py:281 PDF size: 13 bytes
+INFO     services.go_pdf_service:go_pdf_service.py:292 Uploading PDF to Supabase...
+ERROR    services.go_pdf_service:go_pdf_service.py:313 Error generating PDF: x
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/services/go_pdf_service.py", line 293, in generate_pdf_from_issue
+    supabase_url = self.storage_service.upload_pdf(pdf_bytes, output_filename)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    raise effect
+RuntimeError: x
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem2/articles_4984fbb7.json
+DEBUG    services.go_pdf_service:go_pdf_service.py:57 Cleaned up: /tmp/pytest-of-apchap/pytest-8/test_temp_files_are_always_rem2/output_4984fbb7.pdf
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/target-email/verify "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/target-email/verify "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/target-email/verify "HTTP/1.1 400 Bad Request"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/target-email/verify "HTTP/1.1 429 Too Many Requests"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  root:issues.py:461 Confirmation email for issue 8f4cd81a-8d63-40ed-a7f4-64a7353a1286 failed: email: no
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/target-email/verify "HTTP/1.1 502 Bad Gateway"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/deliveries?limit=9999 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/publications "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/publications "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/publications "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 202 Accepted"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 429 Too Many Requests"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 202 Accepted"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 400 Bad Request"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 409 Conflict"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 503 Service Unavailable"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+ERROR    root:issues.py:422 send-now failed for 8f4cd81a-8d63-40ed-a7f4-64a7353a1286: boom
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/routers/issues.py", line 420, in _run
+    asyncio.run(svc.send_now(claim))
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/tests/unit/test_issues_router.py", line 393, in send_now
+    raise RuntimeError("boom")
+RuntimeError: boom
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/8f4cd81a-8d63-40ed-a7f4-64a7353a1286/send-now "HTTP/1.1 202 Accepted"
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 200 OK"
+INFO     services.email_service:email_service.py:297 Email sent to owner@example.com (Resend id: n-1)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 200 OK"
+INFO     services.email_service:email_service.py:297 Email sent to owner@example.com (Resend id: n-1)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 200 OK"
+INFO     services.email_service:email_service.py:297 Email sent to owner@example.com (Resend id: n-1)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 200 OK"
+INFO     services.email_service:email_service.py:297 Email sent to owner@example.com (Resend id: n-1)
+INFO     httpx:_client.py:1025 HTTP Request: POST https://api.resend.com/emails "HTTP/1.1 500 Internal Server Error"
+ERROR    services.email_service:email_service.py:294 Failed to send email to owner@example.com: email: Resend is unavailable (500: boom) (transient)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/articles/issue/cc791d44-93e8-4b42-8731-8cfa8f830ed9/summary "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/download/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/status/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/articles/issue/cc791d44-93e8-4b42-8731-8cfa8f830ed9/summary "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/download/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/status/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/articles/issue/cc791d44-93e8-4b42-8731-8cfa8f830ed9/summary "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/download/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/status/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/articles/issue/cc791d44-93e8-4b42-8731-8cfa8f830ed9/summary "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/download/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/status/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/articles/issue/cc791d44-93e8-4b42-8731-8cfa8f830ed9/summary "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/download/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/status/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9/publications "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/articles/fetch/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/articles/issue/cc791d44-93e8-4b42-8731-8cfa8f830ed9/summary "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/download/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/status/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/probe/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/probe/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/probe/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/probe/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/probe/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/probe/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/owner-only/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/owner-only/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 403 Forbidden"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 403 Forbidden"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: PUT http://testserver/issues/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 403 Forbidden"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 403 Forbidden"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 422 Unprocessable Entity"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/issues/ "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/generate/cc791d44-93e8-4b42-8731-8cfa8f830ed9 "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/test-storage "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/pdf/cleanup "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/memory/stats "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/test-storage "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/test-storage "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/pdf/cleanup "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/pdf/cleanup "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/memory/stats "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/memory/stats "HTTP/1.1 401 Unauthorized"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/pdf/memory/stats "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/memory/cleanup "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/pdf/memory/cleanup "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/pdf/memory/cache "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: DELETE http://testserver/pdf/memory/cache "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:248 Issue i1 already handled period 2026-W40 (sent); skipping
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:248 Issue i1 already handled period 2026-W40 (skipped); skipping
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:248 Issue i1 already handled period 2026-W40 (abandoned); skipping
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: could not reach Resend (timeout)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: could not reach Resend (ReadTimeout)
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): pdf: boom
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:277 No articles for issue i1; skipping
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (permanent): config: no recipient email address is set
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (permanent): config: no recipient email address is set
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (permanent): config: no recipient email address is set
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (permanent): config: the recipient address has not been confirmed
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (permanent): config: the recipient address has not been confirmed
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (permanent): email: Resend rejected the message (422: Invalid `to` field.)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend rate limit reached (x)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend rate limit reached (x)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (permanent): email: Resend rejected the message (422: Invalid `to` field.)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+ERROR    services.scheduler:scheduler.py:303 Issue i1: unexpected error in delivery d1
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/services/scheduler.py", line 292, in _run
+    sent = self._send_email(issue, target_email, self._email_link(delivery, pdf_url), idempotency_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/tests/unit/test_scheduler.py", line 133, in send
+    return s.email(_issue, to, url, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    raise effect
+RuntimeError: socket closed
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): unexpected error: socket closed
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+ERROR    services.scheduler:scheduler.py:303 Issue i1: unexpected error in delivery d1
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/services/scheduler.py", line 275, in _run
+    result = await self._generate_pdf(issue)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/tests/unit/test_scheduler.py", line 129, in gen
+    return s.generate(_issue)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    raise effect
+RuntimeError: render crashed
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): unexpected error: render crashed
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:237 Scheduled issue not found: i1
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:231 Issue i1: claim was taken over by another worker; stopping without writing
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:231 Issue i1: claim was taken over by another worker; stopping without writing
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:231 Issue i1: claim was taken over by another worker; stopping without writing
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (manual, delivery m1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    services.scheduler:scheduler.py:172 Scheduler tick: checking for due issues
+INFO     services.scheduler:scheduler.py:181 Processing scheduled issue a
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:181 Processing scheduled issue b
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    services.scheduler:scheduler.py:172 Scheduler tick: checking for due issues
+INFO     services.scheduler:scheduler.py:181 Processing scheduled issue a
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+ERROR    services.scheduler:scheduler.py:185 Failed processing issue a: db down
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/services/scheduler.py", line 183, in _tick
+    asyncio.run(self._process_issue(claim))
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/tests/unit/test_scheduler.py", line 436, in process
+    raise RuntimeError('db down')
+RuntimeError: db down
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: rate limited
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:248 Issue i1 already handled period 2026-10-05 (sent); skipping
+INFO     services.scheduler:scheduler.py:204 Initialised schedule for issue i1: next_run_at=2026-10-09 09:00:00+00:00
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (permanent): email: Resend rejected the message (422: bad address)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+WARNING  services.scheduler:scheduler.py:538 Owner notice for delivery d1 not sent, will retry: email: Resend is unavailable
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+ERROR    services.scheduler:scheduler.py:536 Owner notice for delivery d1 cannot be sent, not retrying: email: Resend rejected the message (422: invalid `to`)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+ERROR    services.scheduler:scheduler.py:536 Owner notice for delivery d1 cannot be sent, not retrying: config: RESEND_API_KEY is not set
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+ERROR    services.scheduler:scheduler.py:536 Owner notice for delivery d1 cannot be sent, not retrying: config: no owner email address
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+ERROR    services.scheduler:scheduler.py:531 Owner notice for delivery d1 failed unexpectedly; not retrying
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/services/scheduler.py", line 529, in _notify_owner
+    result = self._send_owner_notice(notice)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/tests/unit/test_scheduler.py", line 139, in send_notice
+    return s.owner_notice(notice)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    raise effect
+RuntimeError: boom
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+WARNING  services.scheduler:scheduler.py:538 Owner notice for delivery d1 not sent, will retry: email: down
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:273 Issue i1: reusing PDF from delivery d1, retrying email only
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+ERROR    services.scheduler:scheduler.py:526 Owner notice for delivery d1 could not be claimed
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/services/scheduler.py", line 522, in _notify_owner
+    notice = self.store.claim_owner_notice(delivery_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    raise effect
+RuntimeError: db down
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    services.scheduler:scheduler.py:172 Scheduler tick: checking for due issues
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (transient): email: Resend is unavailable (503: down)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:453 Issue i1 failed (permanent): email: Resend rejected the message (422: Invalid `to` field.)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:277 No articles for issue i1; skipping
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+WARNING  services.scheduler:scheduler.py:231 Issue i1: claim was taken over by another worker; stopping without writing
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:437 Issue i1 delivered (scheduled, delivery d1)
+INFO     services.scheduler:scheduler.py:133 Shutting down SchedulerService
+INFO     services.scheduler:scheduler.py:133 Shutting down SchedulerService
+WARNING  services.scheduler:scheduler.py:143 A scheduled run was still going after 0.05s; stopping anyway. Its delivery is recorded and the next worker resumes it once the lock expires.
+DEBUG    services.scheduler:scheduler.py:172 Scheduler tick: checking for due issues
+INFO     services.scheduler:scheduler.py:181 Processing scheduled issue i1
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:331 Issue i1: 1 publication(s) hit the 3-article cap; older articles in the window are not included
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     services.scheduler:scheduler.py:331 Issue i1: 1 publication(s) hit the 3-article cap; older articles in the window are not included
+WARNING  services.scheduling:scheduling.py:33 Unknown schedule_timezone 'Not/AZone'; falling back to UTC
+INFO     services.storage_service:storage_service.py:218 PDF retention: 1 older than 30 days in 'pdf_issues', deleted 1
+INFO     services.storage_service:storage_service.py:218 PDF retention: 1 older than 30 days in 'pdf_issues' (dry run)
+INFO     services.storage_service:storage_service.py:218 PDF retention: 1 older than 30 days in 'pdf_issues', deleted 1
+INFO     services.storage_service:storage_service.py:218 PDF retention: 1 older than 30 days in 'pdf_issues', deleted 1
+INFO     services.storage_service:storage_service.py:218 PDF retention: 105 older than 30 days in 'pdf_issues', deleted 105
+ERROR    services.storage_service:storage_service.py:216 PDF retention: failed after deleting 100 of 101 expired files
+WARNING  services.retention:retention.py:35 PDF_RETENTION_DAYS=14 is below the 30-day lifetime of the links in emails; those links will stop working early
+WARNING  services.retention:retention.py:32 PDF_RETENTION_DAYS='30d' is not a number; using 30
+WARNING  services.retention:retention.py:35 PDF_RETENTION_DAYS=7 is below the 30-day lifetime of the links in emails; those links will stop working early
+WARNING  services.retention:retention.py:35 PDF_RETENTION_DAYS=14 is below the 30-day lifetime of the links in emails; those links will stop working early
+ERROR    services.retention:retention.py:49 PDF retention cleanup failed: storage down
+Traceback (most recent call last):
+  File "/home/apchap/Documents/Code/newsletter2paper/newsletter2paper/services/retention.py", line 47, in purge_expired_pdfs
+    StorageService().delete_older_than(days)
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1124, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1128, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/apchap/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py", line 1183, in _execute_mock_call
+    raise effect
+RuntimeError: storage down
+INFO     apscheduler.scheduler:base.py:507 Adding job tentatively -- it will be properly scheduled when the scheduler starts
+INFO     apscheduler.scheduler:base.py:1092 Added job "purge_expired_pdfs" to job store "default"
+INFO     apscheduler.scheduler:base.py:214 Scheduler started
+DEBUG    apscheduler.scheduler:base.py:1153 Looking for jobs to run
+INFO     apscheduler.scheduler:base.py:245 Scheduler has been shut down
+DEBUG    apscheduler.scheduler:base.py:1254 No jobs; waiting until a job is added
+INFO     services.retention:retention.py:56 PDF retention cleanup is off (PDF_RETENTION_DAYS=0)
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/email/verify?token=tok "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/email/verify?token=nope "HTTP/1.1 400 Bad Request"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/email/verify?token=tok "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/email/verify?token=tok "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/email/verify?token=tok "HTTP/1.1 400 Bad Request"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/u/86ce2633-91fa-4d52-a23d-0ecc29b45c8e "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     root:email_links.py:77 Issue i1 unsubscribed via email link
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/u/86ce2633-91fa-4d52-a23d-0ecc29b45c8e "HTTP/1.1 200 OK"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/u/86ce2633-91fa-4d52-a23d-0ecc29b45c8e "HTTP/1.1 404 Not Found"
+DEBUG    asyncio:selector_events.py:54 Using selector: EpollSelector
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/u/not-a-uuid "HTTP/1.1 422 Unprocessable Entity"

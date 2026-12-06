@@ -172,3 +172,43 @@ The system SHALL support exactly two PDF layout templates.
 - GIVEN `layout_type: "essay"`
 - WHEN the PDF is generated
 - THEN the output uses a single-column reading format suitable for long-form content
+
+---
+
+### Requirement: Source Credit and Link-Back
+
+Every generated PDF SHALL credit each article's author and publication in its byline, and SHALL link each article back to where it was published.
+
+#### Scenario: Link under each article
+
+- GIVEN an article with an http(s) `content_url`
+- WHEN the PDF is generated (either layout)
+- THEN the article is followed by "Read the original at <host>", a hyperlink to that URL
+- AND an article with no usable link prints no such line
+
+#### Scenario: Colophon
+
+- WHEN any PDF is generated
+- THEN its last lines say it was compiled by Newsletter2Paper for personal reading and that each article remains the work of its author and publisher
+
+---
+
+### Requirement: Generated PDF Retention
+
+The system SHALL delete generated PDFs from storage once their signed links have expired, 30 days after upload by default.
+
+#### Scenario: Daily cleanup
+
+- GIVEN the API process is running with `PDF_RETENTION_DAYS` unset or greater than 0 (its own scheduler, independent of delivery)
+- WHEN 03:30 UTC arrives
+- THEN stored PDFs older than `PDF_RETENTION_DAYS` (default 30) are deleted
+- AND objects whose age cannot be determined, and folders, are never deleted
+- AND a failure is logged and reported to error tracking without affecting delivery
+- AND a `PDF_RETENTION_DAYS` that is not a number falls back to 30, and one below 30 logs a warning (emailed links would stop working early)
+
+#### Scenario: Manual cleanup
+
+- WHEN an operator runs `python -m cli.commands cleanup-old-pdfs --days N [--dry-run]` (from `newsletter2paper/`)
+- THEN PDFs older than N days are deleted, or only listed with `--dry-run`
+- AND N below 1 is refused
+

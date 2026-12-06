@@ -2,6 +2,7 @@ package pdf
 
 import (
 	"fmt"
+	"net/url"
 	"strings"
 	"time"
 
@@ -151,6 +152,7 @@ func AssembleNewspaperTypst(articles []*art.Article, title string) (string, erro
 			sb.WriteString(addDropCap(body))
 			sb.WriteString("\n\n")
 		}
+		sb.WriteString(sourceLine(a, "7pt"))
 
 		// Article separator (skip after last article)
 		if i < len(articles)-1 {
@@ -160,6 +162,7 @@ func AssembleNewspaperTypst(articles []*art.Article, title string) (string, erro
 		}
 	}
 
+	sb.WriteString(colophon())
 	return sb.String(), nil
 }
 
@@ -296,6 +299,7 @@ func AssembleEssayTypst(articles []*art.Article, title string) (string, error) {
 			sb.WriteString(body)
 			sb.WriteString("\n\n")
 		}
+		sb.WriteString(sourceLine(a, "8pt"))
 
 		// Article separator (skip after last article)
 		if i < len(articles)-1 {
@@ -305,7 +309,32 @@ func AssembleEssayTypst(articles []*art.Article, title string) (string, error) {
 		}
 	}
 
+	sb.WriteString(colophon())
 	return sb.String(), nil
+}
+
+// sourceLine credits the original publication under an article and links back to it. It returns
+// "" unless the article has an http(s) link, so nothing is printed for content with no source.
+func sourceLine(a *art.Article, size string) string {
+	u, err := url.Parse(strings.TrimSpace(a.Link))
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Hostname() == "" {
+		return ""
+	}
+	target := strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(u.String())
+	// The host goes in as a string literal, not markup: Typst would turn "--" in an IDN host
+	// like xn--bcher-kva.example into an en dash.
+	host := strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(u.Hostname())
+	return fmt.Sprintf("#v(0.4em)\n#text(size: %s, fill: gray)[Read the original at #link(\"%s\")[#\"%s\"]]\n\n",
+		size, target, host)
+}
+
+// colophon closes every PDF with who wrote it and what it is for.
+func colophon() string {
+	return "#v(1.2em)\n" +
+		"#line(length: 100%, stroke: (paint: gray, thickness: 0.5pt))\n" +
+		"#text(size: 7pt, fill: gray)[Compiled by Newsletter2Paper for personal reading. " +
+		"Every article remains the work of its author and publisher; follow the links above to read " +
+		"and support them at the source.]\n"
 }
 
 // escapeTypstContent escapes a plain-text string for use as Typst content

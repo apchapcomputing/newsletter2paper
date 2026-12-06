@@ -5,14 +5,34 @@ Handles file storage operations using Supabase storage.
 
 import os
 import logging
-from datetime import datetime
-from typing import Optional
+from datetime import datetime, timedelta, timezone
+from typing import List, Optional
 from dotenv import load_dotenv
 from supabase import create_client, Client
 
 load_dotenv()
 
 logger = logging.getLogger(__name__)
+
+# Generated PDFs are served through signed links that expire after this many days, so a stored
+# file is useless (and unnecessary to keep) once it is older than that.
+PDF_RETENTION_DAYS = 30
+_LIST_PAGE = 100
+_REMOVE_BATCH = 100
+
+
+def _object_time(obj: dict) -> Optional[datetime]:
+    """When a stored object was created: its `created_at`, else the timestamp upload_pdf put in its name."""
+    created = obj.get('created_at')
+    if created:
+        try:
+            return datetime.fromisoformat(str(created).replace('Z', '+00:00')).astimezone(timezone.utc)
+        except ValueError:
+            pass
+    try:
+        return datetime.strptime(str(obj.get('name', ''))[:15], "%Y%m%d_%H%M%S").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
 
 class StorageService:
     def __init__(self):
@@ -155,3 +175,47 @@ class StorageService:
                 raise
             else:
                 raise Exception(f"Storage upload failed: {error_msg}")
+
+    def delete_older_than(self, days: int = PDF_RETENTION_DAYS, bucket_name: str = "pdf_issues",
+                          dry_run: bool = False, now: Optional[datetime] = None) -> dict:
+        """
+        Delete stored PDFs older than `days` days.
+
+        Objects whose age can't be determined are left alone. With dry_run nothing is removed.
+
+        Returns:
+            dict: {"expired": [names], "deleted": count, "dry_run": bool, "cutoff": ISO timestamp}
+        """
+        if days < 1:
+            raise ValueError("days must be at least 1")
+        cutoff = (now or datetime.now(timezone.utc)) - timedelta(days=days)
+        bucket = self.supabase.storage.from_(bucket_name)
+
+        expired: List[str] = []
+        offset = 0
+        while True:
+            page = bucket.list("", {"limit": _LIST_PAGE, "offset": offset}) or []
+            for obj in page:
+                if not obj.get('id'):  # a folder placeholder, not a file
+                    continue
+                created = _object_time(obj)
+                if created is not None and created < cutoff:
+                    expired.append(obj['name'])
+            if len(page) < _LIST_PAGE:
+                break
+            offset += _LIST_PAGE
+
+        deleted = 0
+        if expired and not dry_run:
+            try:
+                for i in range(0, len(expired), _REMOVE_BATCH):
+                    batch = expired[i:i + _REMOVE_BATCH]
+                    bucket.remove(batch)
+                    deleted += len(batch)
+            except Exception:
+                logger.error(f"PDF retention: failed after deleting {deleted} of {len(expired)} expired files")
+                raise
+        logger.info(f"PDF retention: {len(expired)} older than {days} days in '{bucket_name}'"
+                    f"{' (dry run)' if dry_run else f', deleted {deleted}'}")
+        return {"expired": expired, "deleted": deleted, "dry_run": dry_run, "cutoff": cutoff.isoformat()}
+

@@ -132,3 +132,57 @@ func TestAssembleTypst_RemoveImagesAppliesPerArticle(t *testing.T) {
 		t.Error("other articles keep their images")
 	}
 }
+
+func TestSourceLine_LinksBackToTheOriginalOnlyForHTTPLinks(t *testing.T) {
+	good := sourceLine(&art.Article{Link: "https://example.substack.com/p/a-post?utm=1"}, "8pt")
+	if !strings.Contains(good, `#link("https://example.substack.com/p/a-post?utm=1")[#"example.substack.com"]`) {
+		t.Errorf("link back missing or wrong:\n%s", good)
+	}
+	for _, link := range []string{"", "   ", "javascript:alert(1)", "ftp://example.com/x", "not a url", "https:///nohost"} {
+		if got := sourceLine(&art.Article{Link: link}, "8pt"); got != "" {
+			t.Errorf("link %q should print nothing, got %q", link, got)
+		}
+	}
+}
+
+func TestSourceLine_CannotBreakOutOfTheTypstString(t *testing.T) {
+	got := sourceLine(&art.Article{Link: `https://e.com/a"b\c`}, "8pt")
+	if strings.Contains(got, `a"b`) {
+		t.Errorf("an unescaped quote would end the Typst string early:\n%s", got)
+	}
+}
+
+func TestAssembleTypst_CreditsTheSourceAfterEachArticleAndClosesWithAColophon(t *testing.T) {
+	arts := []*art.Article{
+		{Title: "One", Author: "Ada", Link: "https://a.example/p/one", Content: "<p>Body one.</p>"},
+		{Title: "Two", Link: "https://b.example/p/two", Content: "<p>Body two.</p>"},
+		{Title: "No link", Content: "<p>Body three.</p>"},
+	}
+	for name, fn := range map[string]func([]*art.Article, string) (string, error){
+		"newspaper": AssembleNewspaperTypst,
+		"essay":     AssembleEssayTypst,
+	} {
+		t.Run(name, func(t *testing.T) {
+			doc, err := fn(arts, "Issue")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if n := strings.Count(doc, "Read the original at"); n != 2 {
+				t.Errorf("want a source line for the two linked articles, got %d", n)
+			}
+			if !strings.Contains(doc, `https://a.example/p/one`) || !strings.Contains(doc, `https://b.example/p/two`) {
+				t.Error("source links missing")
+			}
+			if !strings.HasSuffix(strings.TrimSpace(doc), "at the source.]") {
+				t.Errorf("document should end with the colophon:\n...%s", doc[len(doc)-200:])
+			}
+		})
+	}
+}
+
+func TestSourceLine_ShowsAnIDNHostVerbatimNotAsTypstMarkup(t *testing.T) {
+	got := sourceLine(&art.Article{Link: "https://xn--bcher-kva.example/p/x"}, "8pt")
+	if !strings.Contains(got, `[#"xn--bcher-kva.example"]`) {
+		t.Errorf("host should be a Typst string literal so -- stays two hyphens:\n%s", got)
+	}
+}
