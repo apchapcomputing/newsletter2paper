@@ -36,6 +36,8 @@ EMAIL_BUDGET_SECONDS = 60
 # On shutdown, how long to wait for the run in progress before giving up on it. Docker's
 # stop_grace_period must be longer. A run cut off here is safe: its delivery is recorded and the
 # stale lock is reclaimed (sends reuse their Resend idempotency key).
+# Days a generated PDF stays in storage (its signed link lasts as long); 0 turns the daily cleanup off.
+PDF_RETENTION_DAYS = int(os.environ.get('PDF_RETENTION_DAYS', '30'))
 SHUTDOWN_GRACE_SECONDS = int(os.environ.get('SCHEDULER_SHUTDOWN_GRACE_SECONDS', '100'))
 # Newest articles taken from each publication per edition. Older ones in the window are left out
 # for good: editions are newest-first, so carrying the surplus into the next window would mean
@@ -123,6 +125,9 @@ class SchedulerService:
 
         # Add job to run periodically
         self.scheduler.add_job(self._job_check_and_process, 'interval', seconds=self.interval_seconds, id='scheduler_check')
+        if PDF_RETENTION_DAYS > 0:
+            self.scheduler.add_job(self._job_purge_expired_pdfs, 'cron', hour=3, minute=30, id='purge_expired_pdfs',
+                                   coalesce=True, max_instances=1)
         self.scheduler.start()
 
     def shutdown(self, grace_seconds: Optional[float] = None) -> None:
@@ -154,6 +159,14 @@ class SchedulerService:
     # ------------------------------------------------------------------
     # Polling
     # ------------------------------------------------------------------
+
+    def _job_purge_expired_pdfs(self) -> None:
+        """Daily: remove stored PDFs older than PDF_RETENTION_DAYS (their signed links have expired)."""
+        try:
+            self.pdf_service.storage_service.delete_older_than(PDF_RETENTION_DAYS)
+        except Exception as e:
+            logger.exception(f"PDF retention cleanup failed: {e}")
+            analytics.capture_exception(e, properties={'stage': 'pdf_retention'})
 
     def _job_check_and_process(self) -> None:
         """Synchronous job invoked by APScheduler.
