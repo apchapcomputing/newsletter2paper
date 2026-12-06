@@ -243,7 +243,7 @@ jobs:
           claude_args: |
             --max-turns 40
             --allowedTools "Read,Edit,Write,Grep,Glob"
-            --disallowedTools "Bash,WebFetch,WebSearch,Edit(.git/**),Write(.git/**),Edit(.github/**),Write(.github/**),Edit(.claude/**),Write(.claude/**),Edit(.mcp.json),Write(.mcp.json),Edit(CLAUDE.md),Write(CLAUDE.md),Edit(REVIEW.md),Write(REVIEW.md),Read(//proc/**),Read(//home/runner/work/_temp/**),Read(~/**)"
+            --disallowedTools "Bash,WebFetch,WebSearch,Edit(.git/**),Write(.git/**),Edit(.github/**),Write(.github/**),Edit(.claude/**),Write(.claude/**),Edit(.mcp.json),Write(.mcp.json),Edit(CLAUDE.md),Write(CLAUDE.md),Edit(REVIEW.md),Write(REVIEW.md),Read(//proc/**),Read(//home/runner/work/_temp/**),Read(~/**),Read(.git/**)"
 
       # Trusted from here on: build the patch with git, ignoring any config the model may have written.
       - name: Build patch
@@ -256,25 +256,37 @@ jobs:
           # deny rules could too, so nothing here trusts it. The diff is computed in a fresh bare
           # repository that borrows only the object database (data, not config or hooks) from the
           # checkout, with the work tree pointed at the files the model edited.
-          export HOME="$(mktemp -d)" GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+          HOME="$(mktemp -d)"
+          export HOME GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
           fresh="$RUNNER_TEMP/fresh.git"
+          # Outside the work tree, so the model cannot plant files in what gets uploaded.
+          out="$RUNNER_TEMP/out"
+          rm -rf "$out"
+          mkdir "$out"
           git init -q --bare "$fresh"
           echo "$PWD/.git/objects" > "$fresh/objects/info/alternates"
           g() { git --git-dir="$fresh" --work-tree="$PWD" -c core.fsmonitor=false -c core.hooksPath=/dev/null \
                     -c core.attributesFile=/dev/null -c core.pager=cat -c core.editor=true "$@"; }
-          mkdir -p out
           g read-tree "$HEAD_SHA"
           # Files the action itself swaps in (it restores these from develop and keeps the PR's copies
           # in .claude-pr/) or that the model may not touch are never part of the patch.
-          g add -A -- . ':(exclude).github' ':(exclude).review-context' ':(exclude)out' \
+          g add -A -- . ':(exclude).github' ':(exclude).review-context' \
             ':(exclude).claude' ':(exclude).claude-pr' ':(exclude).claude.json' ':(exclude).mcp.json' \
             ':(exclude).gitmodules' ':(exclude).ripgreprc' ':(exclude).husky' \
             ':(exclude)CLAUDE.md' ':(exclude)CLAUDE.local.md' ':(exclude)AGENTS.md' ':(exclude)REVIEW.md'
-          g diff --cached --no-ext-diff --no-textconv --binary "$HEAD_SHA" > out/fix.patch
-          if [ -f .review-context/fix-report.md ]; then
-            head -c 6000 .review-context/fix-report.md > out/fix-report.md
+          # Fail before anything is uploaded (the artifact of a public repo is public): symlinks and
+          # gitlinks (a nested .git), and anything credential-shaped.
+          if g diff --cached --raw --no-renames "$HEAD_SHA" | awk '{print $2}' | grep -qE '^(120000|160000)$'; then
+            echo "patch adds a symlink or a nested repository"; exit 1
           fi
-          if [ -s out/fix.patch ]; then
+          g diff --cached --no-ext-diff --no-textconv --binary "$HEAD_SHA" > "$out/fix.patch"
+          if [ -f .review-context/fix-report.md ]; then
+            head -c 6000 .review-context/fix-report.md > "$out/fix-report.md"
+          fi
+          if grep -rEq 'sk-ant-|ghs_[A-Za-z0-9]|gho_[A-Za-z0-9]|github_pat_|ACTIONS_ID_TOKEN|ACTIONS_RUNTIME|CLAUDE_CODE_OAUTH|x-access-token|AUTHORIZATION: basic' "$out"; then
+            echo "patch or report looks like it contains a credential"; exit 1
+          fi
+          if [ -s "$out/fix.patch" ]; then
             echo "has_patch=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_patch=false" >> "$GITHUB_OUTPUT"
@@ -286,7 +298,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: fix-patch
-          path: out/
+          path: ${{ runner.temp }}/out/
           retention-days: 3
 
   push-fixes:
@@ -342,11 +354,12 @@ jobs:
           # Judge what actually changed, both sides of every rename, NUL-separated (no quoting tricks).
           while IFS= read -r -d '' f; do
             case "$f" in
-              .git|.git/*|.github|.github/*|.review-context|.review-context/*|.claude|.claude/*|.claude-pr|.claude-pr/*|.claude.json|.mcp.json|.gitmodules|.ripgreprc|.husky|.husky/*|CLAUDE.md|CLAUDE.local.md|AGENTS.md|REVIEW.md|.gitattributes|*/.gitattributes)
+              .git|.git/*|.github|.github/*|.review-context|.review-context/*|.claude|.claude/*|.claude-pr|.claude-pr/*|.claude.json|.mcp.json|.gitmodules|.ripgreprc|.husky|.husky/*|CLAUDE.md|CLAUDE.local.md|AGENTS.md|REVIEW.md|*/CLAUDE.md|*/CLAUDE.local.md|*/AGENTS.md|*/.claude|*/.claude/*|*/.mcp.json|.gitattributes|*/.gitattributes)
                 echo "patch touches a protected path: $f"; exit 1 ;;
             esac
           done < <(git diff --cached --name-only -z --no-renames HEAD)
-          if git diff --cached --raw --no-renames HEAD | awk '{print $2}' | grep -qE '^(120000|160000|100755)$'; then
+          # (an edit to a file that was already executable keeps its mode and is fine)
+          if git diff --cached --raw --no-renames HEAD | awk '$2 ~ /^(120000|160000)$/ || ($2 == "100755" && $1 != ":100755") {f=1} END {exit !f}'; then
             echo "patch adds a symlink, submodule or executable"; exit 1
           fi
 
