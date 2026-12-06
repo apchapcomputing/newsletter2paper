@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import LegalPage from '../legal/LegalPage'
 import Contact from '../legal/Contact'
-import { GUEST_RETENTION_DAYS, OPERATOR, PDF_RETENTION_DAYS, SERVICE } from '../../lib/legal'
+import { GUEST_RETENTION_TEXT, OPERATOR, PDF_RETENTION_DAYS, SERVICE } from '../../lib/legal'
 
 export const metadata = {
   title: 'Terms of Service | newsletter2paper',
@@ -35,14 +35,14 @@ export default function TermsPage() {
 
       <h2>Accounts and guest use</h2>
       <p>
-        You can build and print a paper without an account. Guest papers are deleted after about {GUEST_RETENTION_DAYS} days.
+        You can build and print a paper without an account. Guest papers are deleted {GUEST_RETENTION_TEXT}.
         To save papers or have them emailed on a schedule you sign in with an email link or a Google account.
         Keep your sign-in secure; you are responsible for what happens under your account.
       </p>
 
       <h2>Email delivery</h2>
       <ul>
-        <li>We only send scheduled emails to an address the account owner has confirmed. Anyone who receives one can unsubscribe with the link in the email.</li>
+        <li>We only send scheduled emails to your own sign-in address or to an address whose owner confirmed it by clicking a link we emailed them. Anyone who receives one can use the unsubscribe link in it to turn that delivery off.</li>
         <li>Delivery is automatic but not guaranteed. Feeds can be down, emails can be filtered or delayed, and we may pause a schedule that keeps failing.</li>
         <li>Emails contain a link to your PDF, not the PDF itself. The link and the file stop working {PDF_RETENTION_DAYS} days after the PDF is made; download anything you want to keep.</li>
       </ul>

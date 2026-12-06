@@ -19,6 +19,11 @@ import { Close as CloseIcon } from '@mui/icons-material'
 import { useAuth } from '../../contexts/useAuth'
 import { track } from '../../lib/analytics'
 
+// Read out by screen readers only: the links above open in a new tab.
+const NewTabHint = () => (
+    <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>(opens in a new tab)</span>
+)
+
 export default function AuthModal({ open, onClose, trigger }) {
     useEffect(() => {
         if (open) track('auth_modal_opened', { trigger })
@@ -113,6 +118,13 @@ export default function AuthModal({ open, onClose, trigger }) {
                         {message}
                     </Alert>
                 )}
+
+                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
+                    By continuing you agree to the{' '}
+                    <MuiLink href="/terms" target="_blank" rel="noopener">Terms of Service{' '}<NewTabHint /></MuiLink>
+                    {' '}and the{' '}
+                    <MuiLink href="/privacy" target="_blank" rel="noopener">Privacy Policy{' '}<NewTabHint /></MuiLink>.
+                </Typography>
 
                 {/* Magic Link Form */}
                 <Box component="form" onSubmit={handleMagicLinkSignIn} sx={{ mb: 3 }}>
@@ -215,12 +227,6 @@ export default function AuthModal({ open, onClose, trigger }) {
 
                 </Box>
 
-                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
-                    By continuing you agree to the{' '}
-                    <MuiLink href="/terms" target="_blank" rel="noopener">Terms of Service</MuiLink>
-                    {' '}and the{' '}
-                    <MuiLink href="/privacy" target="_blank" rel="noopener">Privacy Policy</MuiLink>.
-                </Typography>
             </DialogContent>
         </Dialog>
     )

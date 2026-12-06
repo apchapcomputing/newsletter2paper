@@ -24,7 +24,7 @@ export default function LegalPage({ title, children }) {
         <h1>{title}</h1>
         {LEGAL_DRAFT && (
           <p className="lp-legal__draft" role="note">
-            <b>Draft.</b> These terms are published as a plain-English working draft and have not yet been reviewed by a lawyer.
+            <b>Draft.</b> This page is a plain-English working draft and has not yet been reviewed by a lawyer.
           </p>
         )}
         {children}
